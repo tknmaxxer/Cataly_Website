@@ -1,0 +1,69 @@
+/* Whole-sheet instruments: an unframed exposure and a paper inspection record. */
+.fg-chapter { --shot: 0; --depth: 0; }
+[data-whole] { --cy-gap: var(--space-xxl); --cy-clearance: calc(var(--space-foot) + var(--cy-gap) + var(--cy-cap-height, 0rem) + var(--space-xl)); }
+:is(#proof, #lanes) :is(.fg-head, .fg-cap) { pointer-events: none; }
+.cy-section, .cy-file { position: relative; width: 100%; height: 100%; }
+.lane-film, .cy-window, .cy-glass { position: absolute; inset: 0; }
+.lane-film { cursor: ew-resize; touch-action: pan-y; }
+.cy-readout, .cy-binding, .cy-report { position: absolute; width: var(--component-column); }
+.cy-readout { left: var(--space-edge); bottom: var(--cy-clearance); display: grid; gap: var(--space-lg); pointer-events: none; }
+.cy-caption { display: grid; gap: var(--space-sm); }
+.cy-caption b, .cy-report strong { font: var(--type-lead-weight) var(--type-lead-size)/var(--type-lead-height) var(--type-lead-family); letter-spacing: var(--type-lead-tracking); }
+.cy-caption span { overflow-wrap: anywhere; }
+.cy-scale { display: grid; width: min(100%, calc(var(--space-vast) * 3)); color: var(--scene-muted); font-size: var(--type-small-size); pointer-events: auto; }
+.cy-scale input { width: 100%; height: var(--component-target); margin: 0; appearance: none; background: transparent; cursor: ew-resize; }
+.cy-scale input::-webkit-slider-runnable-track { height: var(--space-xs); background: var(--scene-muted); }
+.cy-scale input::-moz-range-track { height: var(--space-xs); background: var(--scene-muted); }
+.cy-scale input::-webkit-slider-thumb { appearance: none; width: var(--space-lg); height: var(--space-lg); margin-top: calc((var(--space-xs) - var(--space-lg)) / 2); border-radius: 50%; border: var(--component-focus-width) solid var(--scene-bg); background: var(--scene-accent); }
+.cy-scale input::-moz-range-thumb { width: var(--space-lg); height: var(--space-lg); border-radius: 50%; border: var(--component-focus-width) solid var(--scene-bg); background: var(--scene-accent); }
+.cy-binding { right: var(--space-edge); bottom: var(--cy-clearance); display: flex; align-items: center; gap: var(--space-md); font-size: var(--type-small-size); }
+.cy-binding button { flex-shrink: 0; }
+.cy-glass { width: 100%; height: 100%; border: 0; padding: 0; background: transparent; color: var(--scene-fg); user-select: none; touch-action: pan-y; }
+.fg-art [data-instrument] .cy-glass { cursor: crosshair; }
+.cy-lens { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: calc(var(--component-target) * 3); aspect-ratio: 1; border-radius: 50%; border: var(--component-focus-width) solid var(--color-paper); outline: var(--component-line) solid var(--scene-fg); backdrop-filter: saturate(1.35) contrast(1.15); }
+.cy-lens b { color: var(--scene-bg); background: var(--scene-fg); padding: var(--space-xs) var(--space-sm); font: var(--type-small-weight) var(--type-small-size)/var(--type-small-height) var(--type-small-family); }
+.fg-art [data-instrument] .cy-glass:focus-visible { outline: none; }
+.cy-glass:focus-visible .cy-lens { outline: var(--component-focus-width) solid var(--scene-accent); outline-offset: var(--component-focus-offset); }
+.cy-report { right: var(--space-edge); bottom: calc(var(--cy-clearance) + var(--component-target) + var(--space-md)); padding: var(--space-lg); }
+.cy-report small { display: block; color: var(--color-paper-quiet); font-size: var(--type-caption-size); }
+.cy-report dl { margin: var(--space-md) 0 0; }
+.cy-report dl > div { display: flex; justify-content: space-between; gap: var(--space-sm); padding-block: var(--space-xs); border-top: var(--component-line) solid var(--color-paper-mark); font-size: var(--type-small-size); }
+.cy-report dd { margin: 0; font-weight: var(--type-small-weight); }
+.cy-report div:last-child dd { color: var(--scene-accent); }
+.cy-file[data-inspecting=true] .cy-lens b { visibility: hidden; }
+/* The evidence reticle follows the stone at (510, 513) in the source image.
+   object-fit: cover chooses the larger source-to-frame scale. */
+#proof { --cy-image-width: calc(100vw - var(--space-edge) - var(--component-column) + var(--space-xxl)); --cy-image-height: 100svh; --cy-anchor-x: .5; --cy-anchor-y: .26; --cy-fit: max(var(--cy-image-width) / 1536, var(--cy-image-height) / 1024); }
+.cy-file { --cy-stone-x: calc((var(--cy-image-width) - 1536 * var(--cy-fit)) * var(--cy-anchor-x) + 510 * var(--cy-fit)); --cy-stone-y: calc((var(--cy-image-height) - 1024 * var(--cy-fit)) * var(--cy-anchor-y) + 513 * var(--cy-fit)); }
+.cy-lens { left: var(--cy-stone-x); top: var(--cy-stone-y); }
+@media (min-width: 901px) {
+  :is(#control, #ops, #workers, #proof) .fg-portrait { width: calc(100% - var(--space-edge) - var(--component-column) + var(--space-xxl)); }
+  /* All four strips carry a piece of the exposure, including the two below
+     the annotation. Only their density falls off under the text. */
+  #lanes .negative .fg-portrait { width: 100%; mask-image: linear-gradient(to right, color-mix(in srgb, var(--color-shade) 14%, transparent), color-mix(in srgb, var(--color-shade) 22%, transparent) 40%, var(--color-shade) 65%); }
+}
+#lanes { --cy-plate-step: var(--space-lg); }
+#lanes .fg-bg > .fg-portrait { opacity: 0; }
+.exposure, .negative { position: absolute; inset: 0; }
+.exposure { perspective: var(--component-board-perspective); }
+.negative { clip-path: inset(0 calc(75% - var(--n) * 25%) 0 calc(var(--n) * 25%)); transform-origin: calc(var(--n) * 25% + 12.5%) center; transform: translateX(calc((var(--n) - 1.5) * var(--depth) * var(--cy-plate-step))) translateY(calc((1.5 - var(--n)) * var(--depth) * var(--space-sm))); }
+#proof .fg-bg > .fg-portrait { clip-path: inset(0); }
+#proof:has([data-inspecting=true]) .fg-bg > .fg-portrait { clip-path: inset(0 8% 0 0); }
+@media (prefers-reduced-motion: no-preference) {
+  #example .fg-bg > .fg-portrait { clip-path: polygon(0 0,100% 0,calc(100% - var(--shot)*34%) 100%,0 100%); }
+  #channels .fg-bg > .fg-portrait { clip-path: inset(0 calc((1 - var(--shot))*14%) 0 calc(var(--shot)*16%)); }
+  #get-started .fg-bg > .fg-portrait { clip-path: polygon(0 calc(var(--shot)*18%),100% 0,100% 100%,0 calc(100% - var(--shot)*15%)); }
+  .fg-bg > .fg-portrait { scale: calc(1 + var(--shot) * .08); transform-origin: center top; transition: scale var(--motion-duration-long) var(--motion-easing-expressive-entrance), clip-path var(--motion-duration-medium) var(--motion-easing-productive-standard); }
+}
+@media (max-width: 900px) {
+  .cy-readout, .cy-report, .cy-binding { width: min(var(--component-measure), calc(100% - 2 * var(--space-edge))); left: var(--space-edge); right: auto; }
+  .cy-readout { gap: var(--space-ms); }
+  [data-whole] { --cy-gap: var(--space-lg); }
+  .cy-report { padding: var(--space-md); }
+  #lanes { --cy-plate-step: var(--space-sm); }
+  #proof { --cy-image-width: 100vw; --cy-image-height: var(--art-band); --cy-anchor-x: .7; --cy-anchor-y: .7; }
+  #proof .fg-portrait { object-position: var(--focal-phone) 70%; }
+  .cy-lens { left: clamp(calc(var(--component-target) + var(--space-sm)), var(--cy-stone-x), calc(100% - var(--component-target))); top: min(var(--cy-stone-y), calc(var(--art-band) - var(--space-huge) - var(--component-target) - var(--space-sm))); width: calc(var(--component-target) * 2); }
+  .cy-file[data-inspecting=true] .cy-lens { visibility: hidden; }
+  .cy-file[data-inspecting=true] .cy-glass:focus-visible .cy-lens { visibility: visible; }
+}

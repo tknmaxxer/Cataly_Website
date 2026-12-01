@@ -1,0 +1,122 @@
+{
+ "portraits": [
+  {
+   "file": "cataly-opening.webp",
+   "role": "canonical-character-style",
+   "origin": "Owner-approved keeper/art/opening.webp, generated using Cataly artwork and the dressed character sheet. Preserved byte-for-byte.",
+   "sha256": "d0de7eea81b75f336d51b3f2fb38c85db39e0b1d4e83ae927e3b586bb425ac3d",
+   "purpose": "Primary visual reference for all new Cataly character illustrations; homepage opening."
+  },
+  {
+   "file": "cataly-portrait.webp",
+   "origin": "Reference-guided illustration generated from the same owner-supplied character sheets",
+   "purpose": "Editorial inset, decorative"
+  }
+ ],
+ "fonts": [
+  {
+   "family": "Bodoni Moda",
+   "source": "https://fonts.google.com/specimen/Bodoni+Moda",
+   "license": "LICENSE.bodonimoda"
+  },
+  {
+   "family": "DM Sans",
+   "source": "https://fonts.google.com/specimen/DM+Sans",
+   "license": "LICENSE.dmsans"
+  },
+  {
+   "family": "JetBrains Mono",
+   "source": "https://github.com/JetBrains/JetBrainsMono (latin woff2 from @fontsource/jetbrains-mono 5.2.8)",
+   "license": "LICENSE.jetbrains-mono"
+  }
+ ],
+ "scene": "Board paper marks: the opening loader's crescent and jewel path (src/components/openingIntro.ts), drawn for this project. No KPR site images, audio or models.",
+ "scenes": [
+  {
+   "file": "scene-request.webp",
+   "role": "chapter-art-request",
+   "purpose": "attentive 3/4 portrait, no hands",
+   "origin": "Generated individually with generate_image (provider openai-codex, model gpt-image-2-codex, reported quality low), input reference: cataly-opening.webp; same outfit/exposure as approved opening. Encoded from the tool PNG to lossy WebP q92; no resampling or upscaling.",
+   "generated_size": "1536x1024",
+   "native_size": "1536x1024",
+   "sha256": "f8c7c2e44291d080890eaecc8c583f8e05a945c1f8979b53032f9e9255c9c60f",
+   "generation_original": "scratch/cataly-zerodesign-20261130/audit-20261201/gen-request.png",
+   "generation_original_sha256": "05714667f468725b2b9b1be2c6756fd51558b3b09dd55df60388eaf13d85c5d2",
+   "generated": "2026-12-01"
+  },
+  {
+   "file": "scene-lanes.webp",
+   "role": "chapter-art-lanes",
+   "purpose": "walking figure in wine/gold corridor",
+   "origin": "Generated individually with generate_image (provider openai-codex, model gpt-image-2-codex, reported quality low), input reference: cataly-opening.webp; same outfit/exposure as approved opening. Encoded from the tool PNG to lossy WebP q92; no resampling or upscaling.",
+   "generated_size": "1536x1024",
+   "native_size": "1536x1024",
+   "sha256": "cc97cbec748693d6e5d48d2a19b3c4373257b7b92b0c1d25a01dbf7c9312da55",
+   "generation_original": "scratch/cataly-zerodesign-20261130/audit-20261201/gen-lanes.png",
+   "generation_original_sha256": "87a3c6c3a7c670f7867c67f6e95342cef108bbc058fffade453a88daefb40bac",
+   "generated": "2026-12-01"
+  },
+  {
+   "file": "scene-evidence.webp",
+   "role": "chapter-art-evidence",
+   "purpose": "close portrait examining one small ruby, single hand",
+   "origin": "Generated individually with generate_image (provider openai-codex, model gpt-image-2-codex, reported quality low), input reference: cataly-opening.webp; same outfit/exposure as approved opening. Encoded from the tool PNG to lossy WebP q92; no resampling or upscaling.",
+   "generated_size": "1536x1024",
+   "native_size": "1536x1024",
+   "sha256": "1e34cbd58753d139ef215964d6f203f83d5a000fcbf453017730cf86b7fc0870",
+   "generation_original": "scratch/cataly-zerodesign-20261130/audit-20261201/gen-evidence.png",
+   "generation_original_sha256": "257eae51303bafdb4165f922f4d599ee09cdd45237623e9e32640ec386d587ad",
+   "generated": "2026-12-01"
+  },
+  {
+   "file": "scene-approval.webp",
+   "role": "chapter-art-approval",
+   "purpose": "confident portrait with open palm (retry 1 of 1; first attempt rejected for six digits)",
+   "origin": "Generated individually with generate_image (provider openai-codex, model gpt-image-2-codex, reported quality low), input reference: cataly-opening.webp; same outfit/exposure as approved opening. Encoded from the tool PNG to lossy WebP q92; no resampling or upscaling.",
+   "generated_size": "1536x1024",
+   "native_size": "1536x1024",
+   "sha256": "fc343da74f621764c0e4c4a82276a2b7effb00e705a28db4d47833174671d51c",
+   "generation_original": "scratch/cataly-zerodesign-20261130/audit-20261201/gen-approval.png",
+   "generation_original_sha256": "afb2479b61a6cb98e9538ca65f99f74e025db74be4f9b1340dc9dba6a744e260",
+   "generated": "2026-12-01"
+  },
+  {
+   "file": "scene-environment.webp",
+   "role": "chapter-art-environment",
+   "purpose": "wide architecture city at dusk with character",
+   "origin": "Generated individually with generate_image (provider openai-codex, model gpt-image-2-codex, reported quality low), input reference: cataly-opening.webp; same outfit/exposure as approved opening. Encoded from the tool PNG to lossy WebP q92; no resampling or upscaling.",
+   "generated_size": "1536x1024",
+   "native_size": "1536x1024",
+   "sha256": "f32e842921d146e6d53d5e45fbcd55148eae06928065d49977cfa5a03985308a",
+   "generation_original": "scratch/cataly-zerodesign-20261130/audit-20261201/gen-environment.png",
+   "generation_original_sha256": "5c3b59fa441ec4a1e5afbef0f6054881901e01a0691d1d77fb8a14f23cf9c42f",
+   "generated": "2026-12-01"
+  },
+  {
+   "file": "scene-install.webp",
+   "role": "chapter-art-install",
+   "purpose": "welcoming half-length portrait, no hands near face",
+   "origin": "Generated individually with generate_image (provider openai-codex, model gpt-image-2-codex, reported quality low), input reference: cataly-opening.webp; same outfit/exposure as approved opening. Encoded from the tool PNG to lossy WebP q92; no resampling or upscaling.",
+   "generated_size": "1536x1024",
+   "native_size": "1536x1024",
+   "sha256": "ce88e92e13f099d286a5c393a0b4b5aaf9d2fded0d692f7f95b473e8930a7491",
+   "generation_original": "scratch/cataly-zerodesign-20261130/audit-20261201/gen-install.png",
+   "generation_original_sha256": "7abfb52e6853aeca15cd5d52194454795bd941bd6534fcffef7f4efc61259a81",
+   "generated": "2026-12-01"
+  },
+  {
+   "file": "scene-channels.webp",
+   "role": "chapter-art-channels",
+   "purpose": "rooms chapter, no hands",
+   "origin": "Generated individually with generate_image using cataly-opening.webp as the input reference, same single outfit as the other scenes; original export kept in the run folder (audit-20261201/gen-channels.png).",
+   "sha256": "d71dabf59e6c249b3458d2099fd0759064eda630bd6edfde1f21db97e9f1a289"
+  },
+  {
+   "file": "scene-ops.webp",
+   "role": "chapter-art-ops",
+   "purpose": "operations chapter, window view, no hands",
+   "origin": "Generated individually with generate_image using cataly-opening.webp as the input reference, same single outfit as the other scenes; original export kept in the run folder (audit-20261201/gen-ops.png).",
+   "sha256": "2dbcbaca262a413bd9393ba02d906f4f563852afdb6c902ee1d84213b78fbed2"
+  }
+ ]
+}

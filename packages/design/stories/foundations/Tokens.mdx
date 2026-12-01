@@ -1,0 +1,41 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import catalog from '../../generated/catalog.generated.json';
+import { ColorContrast } from './specimens';
+
+<Meta title="Foundations/Tokens" />
+
+# Cataly foundations
+
+`DESIGN.md` is the value source. This catalog is generated alongside the CSS and
+typed scene tokens; aliases and resolved values remain visible together.
+Focus a table to scroll it with the keyboard on a narrow screen.
+
+{Object.entries(catalog).filter(([, entries]) => entries.length).map(([group, entries]) => (
+  <section key={group} className="foundation">
+    <h2>{group}</h2>
+    <div className="foundation-table" role="region" aria-label={`${group} tokens`} tabIndex={0}>
+      <table>
+        <thead><tr><th>Token</th><th>Source</th><th>Resolved</th><th>Specimen</th></tr></thead>
+        <tbody>{entries.map((token) => (
+          <tr key={token.path}>
+            <th scope="row"><code>{token.path}</code></th>
+            <td><code>{String(token.value)}</code></td>
+            <td><code>{String(token.resolved)}</code></td>
+            <td>{group === 'colors'
+              ? <span className="foundation-swatch" style={{ backgroundColor: `var(${token.css})` }} aria-label={token.path} />
+              : group === 'spacing'
+                ? <span className="foundation-space" style={{ width: `var(${token.css})` }} />
+                : <code>{token.css}</code>}</td>
+          </tr>
+        ))}</tbody>
+      </table>
+    </div>
+  </section>
+))}
+
+## Text contrast
+
+Ratios below use the browser-resolved token colors. Normal text needs 4.5:1;
+large text needs 3:1. Text over artwork always sits on a scrim or on the scene's own ground.
+
+<ColorContrast />

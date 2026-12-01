@@ -1,0 +1,23 @@
+/* A single tape with four index marks, not four independent cards. */
+.ci { display: grid; gap: var(--space-lg); width: min(100%, var(--component-measure)); }
+.ci-spool { display: flex; align-items: center; gap: var(--space-md); }
+.ci-time { font: var(--type-numeral-weight) var(--type-numeral-size)/var(--type-numeral-height) var(--type-numeral-family); letter-spacing: var(--type-numeral-tracking); }
+.ci-time, .ci-stops { font-variant-numeric: tabular-nums; }
+.ci-dial { width: var(--component-target); fill: none; stroke: var(--scene-muted); stroke-width: var(--component-line); }
+.ci-dial path { stroke: var(--scene-accent); stroke-width: var(--component-focus-width); stroke-linecap: round; }
+.ci-stops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ci-stops button { position: relative; display: grid; align-content: start; justify-items: start; gap: var(--space-xs); min-height: var(--component-target); padding: var(--space-ms) var(--space-xs) 0 0; border: 0; border-top: var(--component-line) solid var(--scene-line); background: transparent; color: var(--scene-fg); font: var(--type-small-weight) var(--type-small-size)/var(--type-small-height) var(--type-small-family); text-align: left; }
+.ci-stops small { color: var(--scene-muted); font-size: var(--type-caption-size); }
+.ci-stops [aria-pressed=true]::before { content: ''; position: absolute; top: calc(-1 * var(--component-focus-width)); left: 0; width: var(--space-xl); height: var(--component-focus-width); background: var(--scene-accent); }
+.ci-stops [aria-pressed=true] small { color: var(--scene-accent); }
+.ci-play, .ci-switch { justify-self: start; }
+.ci-detail, .ci-route { color: var(--scene-muted); font-size: var(--type-small-size); line-height: var(--type-small-height); }
+.ci-play + .ci-detail, .ci-switch + .ci-route { margin-top: calc(var(--space-sm) - var(--space-lg)); }
+/* Sockets and actual routing are the diagram. The output remains selectable by drag. */
+.ci-wiring { display: grid; grid-template-columns: auto minmax(var(--space-xl), 1fr) auto; grid-template-rows: repeat(2, var(--component-target)); row-gap: var(--space-md); align-items: center; }
+.ci-wiring [data-action=select-output] { grid-row: 1 / 3; touch-action: none; }
+.ci-wiring svg { grid-column: 2; grid-row: 1 / 3; width: 100%; height: 100%; }
+.ci-wiring path { fill: none; stroke: var(--scene-line); stroke-width: var(--component-focus-width); vector-effect: non-scaling-stroke; }
+.ci-wiring .ci-patched { stroke: var(--scene-accent); }
+.ci-wiring [aria-disabled=true] { color: var(--scene-muted); }
+.ci-bay[data-online=false] [data-action=connect-remote] { border-style: dashed; }

@@ -1,0 +1,27 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import opening from '../../src/assets/cataly-opening.webp?url';
+import install from '../../src/assets/scene-install.webp?url';
+import request from '../../src/assets/scene-request.webp?url';
+import channels from '../../src/assets/scene-channels.webp?url';
+import lanes from '../../src/assets/scene-lanes.webp?url';
+import evidence from '../../src/assets/scene-evidence.webp?url';
+import approval from '../../src/assets/scene-approval.webp?url';
+import ops from '../../src/assets/scene-ops.webp?url';
+import environment from '../../src/assets/scene-environment.webp?url';
+
+<Meta title="Foundations/Imagery" />
+
+# Cataly imagery
+
+<figure className="foundation">
+  <img className="foundation-artwork" src={opening} alt="The approved Cataly illustration: silver-pink hair, a crimson iris, crescent pin and red earring in rose dusk light" />
+  <figcaption>Character rendering master, used by the opening sheet, uncropped.</figcaption>
+</figure>
+
+Every chapter sheet uses one scene from the single-outfit set below. Each scene was generated with the opening as its primary input; provenance and native sizes live in `src/assets/assets.json`. Art fills the side of the sheet the character faces from; text sits on the scene's own ground, never directly on the face.
+
+<div className="foundation-gallery">
+  {[[install, 'Install'], [request, 'The request'], [channels, 'Your room'], [lanes, 'Lanes'], [evidence, 'Evidence'], [approval, 'Approval'], [ops, 'Operations'], [environment, 'Workers']].map(([src, name]) => (
+    <figure key={name}><img src={src} alt="" /><figcaption>{name}</figcaption></figure>
+  ))}
+</div>
