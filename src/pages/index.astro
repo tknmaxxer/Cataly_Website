@@ -1,35 +1,25 @@
 ---
-import { Image, getImage } from "astro:assets";
-import { ArrowDownIcon as ArrowDown, ArrowUpRightIcon as ArrowUpRight, GithubLogoIcon as GithubLogo, PlusIcon as Plus } from "@phosphor-icons/react/ssr";
-import cover from "../../images/01.png";
-import processArt from "../../images/02.png";
-import closeup from "../../images/03.png";
-import { ActionLink } from "../components/ActionLink";
-import { Brand } from "../components/Brand";
-import { Workflow } from "../components/Workflow";
-import { documentation, navigation, preview, previewGuide, releases, repository, sourceGuide, workflow } from "../content/cataly";
-import "../styles/global.css";
-import "../styles/landing.css";
+import { getImage } from "astro:assets";
+import { Homepage } from "cataly-website-design";
+import openingArt from "cataly-website-design/assets/cataly-opening.webp";
 
-const title = "Cataly — An AI teammate for software work";
-const description = "Give Cataly the goal and constraints. It works in a tracked coding session and brings back a result you can verify.";
+const title = "Cataly — an AI teammate for software work";
+const description = "Cataly is an open-source AI teammate for software work. Give it a goal in your Discord, Telegram or Slack room; it works in lanes and brings back evidence.";
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImageWidth = 1200;
 const socialImageHeight = 630;
-const socialImage = await getImage({ src: closeup, width: socialImageWidth, height: socialImageHeight, fit: "cover", position: "attention", format: "jpeg", quality: 85 });
+const socialImage = await getImage({ src: openingArt, width: socialImageWidth, height: socialImageHeight, fit: "cover", position: "attention", format: "jpeg", quality: 85 });
 const socialImageUrl = new URL(socialImage.src, canonical).href;
-const socialImageAlt = "Illustration of Cataly with silver hair and a crimson halo";
+const socialImageAlt = "Cataly with crimson eyes, overlooking a city at dusk";
 ---
 
 <!doctype html>
-<html lang="en" class="dark cataly-theme" data-horon-cursor="off">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0b080e" />
     <link rel="canonical" href={canonical.href} />
     <link rel="icon" type="image/svg+xml" href="/cataly.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -40,7 +30,6 @@ const socialImageAlt = "Illustration of Cataly with silver hair and a crimson ha
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:image" content={socialImageUrl} />
-    <meta property="og:image:secure_url" content={socialImageUrl} />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content={String(socialImageWidth)} />
     <meta property="og:image:height" content={String(socialImageHeight)} />
@@ -52,128 +41,7 @@ const socialImageAlt = "Illustration of Cataly with silver hair and a crimson ha
     <meta name="twitter:image:alt" content={socialImageAlt} />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="topbar">
-      <div class="frame topbar__inner">
-        <Brand />
-        <nav class="desktop-nav" aria-label="Primary">
-          {navigation.map(({ href, label }) => <a href={href}>{label}</a>)}
-        </nav>
-        <a class="nav-github" href={repository}>
-          <GithubLogo aria-hidden="true" size={17} /> GitHub <ArrowUpRight aria-hidden="true" size={14} />
-        </a>
-        <details class="mobile-menu" data-menu>
-          <summary>Menu <Plus aria-hidden="true" size={15} /></summary>
-          <nav aria-label="Primary">
-            {navigation.map(({ href, label }) => <a href={href}>{label}</a>)}
-            <a href={repository}>GitHub <ArrowUpRight aria-hidden="true" size={15} /></a>
-          </nav>
-        </details>
-      </div>
-    </header>
-
-    <main id="main" tabindex="-1">
-      <section class="hero" aria-labelledby="hero-title" data-hero>
-        <div class="hero__art" aria-hidden="true" data-hero-art>
-          <Image src={cover} alt="" widths={[480, 720, 960, 1024]} sizes="(max-width: 1024px) and (max-height: 560px) and (orientation: landscape) 66vw, (max-width: 760px) 100vw, (max-width: 1024px) 69vw, min(66vw, 72rem)" format="webp" quality={86} priority />
-          <span class="hero__light" data-hero-light></span>
-          <span class="hero__touch-light" data-hero-touch-light></span>
-        </div>
-        <div class="hero__body frame">
-          <div class="hero__copy">
-            <p class="eyebrow" data-hero-entrance>AI teammate for software work</p>
-            <h1 class="display hero__title" id="hero-title" data-hero-entrance>Give it <em>an outcome.</em></h1>
-            <p class="hero__description" data-hero-entrance>Tell Cataly the goal and what must stay intact. It reads the context, works in a tracked coding session, and brings back a result you can verify.</p>
-            <div class="actions" data-hero-entrance>
-              <ActionLink href="#get-started" indicator="down">Get started</ActionLink>
-              <ActionLink href={repository} tone="quiet" indicator="github">View on GitHub</ActionLink>
-            </div>
-          </div>
-        </div>
-        <div class="hero__strip frame">
-          <a class="release-link" href={preview}>v0.1.2 preview <ArrowUpRight aria-hidden="true" size={13} /></a>
-          <p>Linux x64 <span aria-hidden="true">/</span> herdr <span aria-hidden="true">/</span> Discord</p>
-          <a class="chapter-jump" href="#workflow">The workflow <ArrowDown aria-hidden="true" size={14} /></a>
-        </div>
-      </section>
-
-      <section class="process section-space" id="workflow" aria-labelledby="process-title" tabindex="-1">
-        <div class="frame process__layout">
-          <div class="process__copy">
-            <p class="chapter-label">How it works</p>
-            <h2 class="display section-title" id="process-title">From request <br />to <em>proof.</em></h2>
-            <p class="section-description">More than a chat reply: a request, a dedicated working session, and evidence of what’s done.</p>
-            <div class="workflow-surface">
-              <Workflow client:load steps={workflow} />
-              <ol class="workflow-fallback">
-                {workflow.map(({ title, description }) => <li><strong>{title}.</strong> {description}</li>)}
-              </ol>
-            </div>
-          </div>
-          <figure class="process__figure">
-            <div class="process__art">
-              <Image src={processArt} alt="Cataly extends a gloved hand beneath a crimson halo" widths={[480, 720, 960]} sizes="(max-width: 760px) calc(100vw - max(2.5rem, 10vw)), (max-width: 1024px) calc((90vw - 2.6rem) * .45), min(40vw, 34rem)" format="webp" quality={84} data-scroll-reveal />
-            </div>
-          </figure>
-        </div>
-        <div class="frame">
-          <figure class="request-example">
-            <figcaption class="eyebrow">Example request</figcaption>
-            <blockquote data-example data-scroll-reveal>“Investigate the flaky login test. Keep the public API unchanged, run the relevant tests, and open a PR with the cause and the verification results.”</blockquote>
-            <button class="example-copy" type="button" data-copy-example hidden>Copy prompt</button>
-            <p class="sr-only" id="copy-status" role="status"></p>
-          </figure>
-        </div>
-      </section>
-
-      <section class="start section-space" id="get-started" aria-labelledby="start-title" tabindex="-1">
-        <div class="start__art" aria-hidden="true">
-          <Image src={closeup} alt="" widths={[480, 720, 960, 1254]} sizes="(max-width: 1024px) and (max-height: 560px) and (orientation: landscape) 60vw, (max-width: 760px) 100vw, min(58vw, 61rem)" format="webp" quality={84} />
-        </div>
-        <div class="frame start__frame">
-          <div class="start__copy">
-            <p class="chapter-label">Get started</p>
-            <h2 class="display section-title" id="start-title">Start with a <em>real task.</em></h2>
-            <p class="section-description">Choose the published preview or work from the latest source. Installation doesn’t start an agent or enable a messenger.</p>
-            <div class="setup-paths">
-              <a href={previewGuide} class="setup-link">
-                <span><strong>Try the published preview</strong><small>v0.1.2 · Linux x64, herdr, Discord</small></span>
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
-              <a href={sourceGuide} class="setup-link">
-                <span><strong>Work from current source</strong><small>Main branch · herdr or hc</small></span>
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="frame footer__inner">
-        <div class="footer__brand"><Brand /><p>An AI teammate for software work.</p></div>
-        <nav aria-label="Footer">
-          <a href={documentation}>Documentation</a>
-          <a href={releases}>Releases</a>
-          <a href={repository}>GitHub <ArrowUpRight aria-hidden="true" size={13} /></a>
-        </nav>
-      </div>
-    </footer>
-
-    <script>
-      import "../scripts/landing-effects";
-
-      const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
-      menu?.addEventListener("click", (event) => {
-        if (event.target instanceof Element && event.target.closest("a")) menu.open = false;
-      });
-      menu?.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape" || !menu.open) return;
-        event.preventDefault();
-        menu.open = false;
-        menu.querySelector("summary")?.focus();
-      });
-    </script>
+    <!-- The field guide defines a custom element when it loads, so it renders in the browser only. -->
+    <Homepage client:only="react" />
   </body>
 </html>
