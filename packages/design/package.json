@@ -7,6 +7,8 @@
   ],
   "exports": {
     ".": "./src/index.ts",
+    "./field-guide": "./src/fieldGuide/fieldGuide.js",
+    "./styles.css": "./src/fieldGuide/styles.css",
     "./tokens.css": "./generated/tokens.css",
     "./tokens": "./generated/tokens.ts",
     "./assets/*": "./src/assets/*"

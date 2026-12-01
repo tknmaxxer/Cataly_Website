@@ -36,7 +36,7 @@
 .fg-screen {
   position: absolute; inset: 0;
   display: grid; grid-template-columns: var(--component-column) minmax(0, 1fr);
-  padding: var(--space-top) var(--space-edge) var(--space-foot);
+  padding: var(--space-top) var(--space-edge) calc(var(--space-foot) + var(--sheet-hidden, 0px));
   transform-style: preserve-3d;
   background: var(--scene-bg);
 }
@@ -102,24 +102,36 @@
 
 /* ------------------------------------------------------------ phones */
 /* The art is a band across the top; the title sits on its faded lower edge
-   and everything you read or press below it is on the scene's own ground. */
+   and everything you read or press below it is on the scene's own ground.
+   The band shows the whole picture at its own proportion: full width when
+   the screen has the height for it, otherwise smaller and centred, its sides
+   fading into the ground. It is never cropped. */
 @media (max-width: 900px) {
-  .fg-chapter { --art-band: 42svh; }
+  .fg-chapter { --art-band: min(100vw * 2 / 3, 42svh); }
   .fg-screen { grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--art-band) - var(--space-huge)); }
   [data-col="right"] .fg-screen { grid-template-columns: minmax(0, 1fr); }
   .fg-column, [data-col="right"] .fg-column { grid-column: 1; row-gap: var(--space-lg); }
   .fg-portrait, [data-col="right"] .fg-portrait {
-    left: 0; right: auto; width: 100%; height: var(--art-band);
-    object-position: var(--focal-phone, 50%) 16%;
-    mask-image: linear-gradient(to bottom, var(--color-shade) 52%, transparent);
+    left: 50%; right: auto; translate: -50% 0; width: auto; max-width: 100%; height: var(--art-band); aspect-ratio: 3 / 2;
+    --side: clamp(0%, (100vw - var(--art-band) * 3 / 2) * 100, 12%);
+    mask-image: linear-gradient(to right, transparent, var(--color-shade) var(--side), var(--color-shade) calc(100% - var(--side)), transparent),
+      linear-gradient(to bottom, var(--color-shade) 52%, transparent);
+    mask-composite: intersect;
   }
   .fg-bg::after { content: ""; position: absolute; inset: 0 0 auto; height: var(--art-band); background: var(--component-scrim-narrow); }
   .fg-cap h3 { font-size: var(--type-body-size); font-weight: var(--type-small-weight); margin-bottom: var(--space-xs); }
   .fg-cap p { font-size: var(--type-small-size); line-height: var(--type-small-height); }
 }
 @media (max-width: 900px) and (max-height: 760px) {
-  .fg-chapter { --art-band: 30svh; }
+  .fg-chapter { --art-band: min(100vw * 2 / 3, 30svh); }
   .fg-head h2 { font-size: var(--type-lead-size); line-height: var(--type-lead-height); }
+}
+/* The shortest phones (toolbars shown): a smaller whole picture and one step
+   less air between parts, so every beat fits above its marks. */
+@media (max-width: 900px) and (max-height: 600px) {
+  .fg-chapter { --art-band: min(100vw * 2 / 3, 24svh); }
+  .fg-column, [data-col="right"] .fg-column { row-gap: var(--space-md); }
+  .fg-state { row-gap: var(--space-md); }
 }
 @media (prefers-reduced-motion: reduce) {
   .fg-state, .fg-ticks li { transition: none; }

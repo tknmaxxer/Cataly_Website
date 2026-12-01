@@ -34,7 +34,7 @@
 /* The evidence reticle follows the stone at (510, 513) in the source image.
    object-fit: cover chooses the larger source-to-frame scale. */
 #proof { --cy-image-width: calc(100vw - var(--space-edge) - var(--component-column) + var(--space-xxl)); --cy-image-height: 100svh; --cy-anchor-x: .5; --cy-anchor-y: .26; --cy-fit: max(var(--cy-image-width) / 1536, var(--cy-image-height) / 1024); }
-.cy-file { --cy-stone-x: calc((var(--cy-image-width) - 1536 * var(--cy-fit)) * var(--cy-anchor-x) + 510 * var(--cy-fit)); --cy-stone-y: calc((var(--cy-image-height) - 1024 * var(--cy-fit)) * var(--cy-anchor-y) + 513 * var(--cy-fit)); }
+.cy-file { --cy-stone-x: calc(var(--cy-offset-x, 0px) + (var(--cy-image-width) - 1536 * var(--cy-fit)) * var(--cy-anchor-x) + 510 * var(--cy-fit)); --cy-stone-y: calc((var(--cy-image-height) - 1024 * var(--cy-fit)) * var(--cy-anchor-y) + 513 * var(--cy-fit)); }
 .cy-lens { left: var(--cy-stone-x); top: var(--cy-stone-y); }
 @media (min-width: 901px) {
   :is(#control, #ops, #workers, #proof) .fg-portrait { width: calc(100% - var(--space-edge) - var(--component-column) + var(--space-xxl)); }
@@ -61,8 +61,12 @@
   [data-whole] { --cy-gap: var(--space-lg); }
   .cy-report { padding: var(--space-md); }
   #lanes { --cy-plate-step: var(--space-sm); }
-  #proof { --cy-image-width: 100vw; --cy-image-height: var(--art-band); --cy-anchor-x: .7; --cy-anchor-y: .7; }
-  #proof .fg-portrait { object-position: var(--focal-phone) 70%; }
+  /* Phones never crop the band picture: no push-in, no cut while a beat plays. */
+  .fg-bg > .fg-portrait { scale: none; }
+  :is(#example, #channels, #get-started) .fg-bg > .fg-portrait { clip-path: none; }
+  /* The band shows the whole picture, centred: the stone sits at its own
+     place in that box, shifted by the margin beside it. */
+  #proof { --cy-image-width: min(100vw, var(--art-band) * 3 / 2); --cy-image-height: calc(var(--cy-image-width) * 2 / 3); --cy-offset-x: calc((100vw - var(--cy-image-width)) / 2); }
   .cy-lens { left: clamp(calc(var(--component-target) + var(--space-sm)), var(--cy-stone-x), calc(100% - var(--component-target))); top: min(var(--cy-stone-y), calc(var(--art-band) - var(--space-huge) - var(--component-target) - var(--space-sm))); width: calc(var(--component-target) * 2); }
   .cy-file[data-inspecting=true] .cy-lens { visibility: hidden; }
   .cy-file[data-inspecting=true] .cy-glass:focus-visible .cy-lens { visibility: visible; }
