@@ -1,8 +1,8 @@
-@font-face{font-family:'Bodoni Moda';src:url('./bodoni-medium.ttf') format('truetype');font-weight:500;font-display:swap}
-@font-face{font-family:'DM Sans';src:url('./dm-regular.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:'DM Sans';src:url('./dm-medium.ttf') format('truetype');font-weight:500;font-display:swap}
-@font-face{font-family:'DM Sans';src:url('./dm-bold.ttf') format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:'Bodoni Moda';src:url('./bodoni-bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Bodoni Moda';src:url('./bodoni-moda-latin-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('./dm-sans-latin-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('./dm-sans-latin-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('./dm-sans-latin-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Bodoni Moda';src:url('./bodoni-moda-latin-700.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'JetBrains Mono';src:url('./jetbrains-mono-latin-400.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'JetBrains Mono';src:url('./jetbrains-mono-latin-500.woff2') format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:'JetBrains Mono';src:url('./jetbrains-mono-latin-600.woff2') format('woff2');font-weight:600;font-display:swap}

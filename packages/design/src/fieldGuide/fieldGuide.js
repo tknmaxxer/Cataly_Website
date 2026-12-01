@@ -1,10 +1,9 @@
 // The homepage: a fixed bar, an empty scroll track, and a stage looking at the
 // board. The opening and the eight chapters are sheets on the board; the last
 // stop shows the whole board beside one invitation to install.
-import "./opening.ts";
-import { openingHtml } from "./opening.ts";
+import { openingHtml, defineOpening } from "./opening.ts";
 import { chapters, install } from "./content.js";
-import { sheetHtml, beats, mountInstruments } from "./sheet.js";
+import { sheetHtml, beats, mountInstruments, fitSheets } from "./sheet.js";
 import { mountBoard } from "./board.js";
 
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -38,8 +37,14 @@ export const pageHtml = () => `<header class="cv-bar">
   ${closingHtml}
 </main>`;
 
-/** Wire the page rendered from `pageHtml()` inside `page`; returns cleanup. */
+export { introGate } from "../components/openingIntro.ts";
+
+/**
+ * Wire the page rendered from `pageHtml()` inside `page` (by a server or in
+ * the browser); returns cleanup.
+ */
 export function mountFieldGuide(page) {
+  defineOpening();
   const opening = page.querySelector("opening-progress");
   const stage = page.querySelector(".cv-stage");
   const guide = page.querySelector("#field-guide");
@@ -72,5 +77,7 @@ export function mountFieldGuide(page) {
       if (sheet) sheet.set(Math.floor(f * sheet.count));
     },
   });
-  return () => { board.destroy(); stopInstruments(); };
+  // Sheets have their size once the board is placed.
+  const stopFit = fitSheets(guide);
+  return () => { stopFit(); board.destroy(); stopInstruments(); };
 }

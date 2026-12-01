@@ -1,11 +1,13 @@
-import { mountOpeningIntro } from '../components/openingIntro';
+import { introHtml, mountOpeningIntro } from '../components/openingIntro';
 import portrait from '../assets/cataly-opening.webp?url';
+import portrait768 from '../assets/cataly-opening-768.webp?url';
+import portrait1152 from '../assets/cataly-opening-1152.webp?url';
 import lanes from '../assets/scene-lanes.webp?url';
 
-/** The opening sheet's markup: portrait and wordmark, the goal, the lane. */
+/** The opening sheet's markup: the first-visit loader, portrait and wordmark, the goal, the lane. */
 export const openingHtml = `<opening-progress class="fg-opening cv-spread" id="opening">
-  <div class="screen">
-    <div class="portrait"><img src="${portrait}" alt="Cataly with crimson eyes, overlooking a city at dusk" width="1536" height="1024" fetchpriority="high"></div>
+  <div class="screen">${introHtml}
+    <div class="portrait"><img src="${portrait}" srcset="${portrait768} 768w, ${portrait1152} 1152w, ${portrait} 1536w" sizes="100vw" alt="Cataly with crimson eyes, overlooking a city at dusk" width="1536" height="1024" fetchpriority="high"></div>
     <section class="intro" aria-labelledby="name">
       <p class="verbs">Read.<br>Build.<br>Verify.</p>
       <h1 id="name">Cataly</h1>
@@ -16,7 +18,7 @@ export const openingHtml = `<opening-progress class="fg-opening cv-spread" id="o
       <p>Tell Cataly what you want and what must stay intact.</p>
       <a href="#example" class="guide-entry">Draft an example brief</a>
     </section>
-    <div class="world" aria-hidden="true"><img src="${lanes}" alt="" width="1536" height="1024" fetchpriority="low"></div>
+    <div class="world" aria-hidden="true"><img data-src="${lanes}" alt="" width="1536" height="1024"></div>
     <svg class="clip-definitions" width="0" height="0" aria-hidden="true"><defs><clipPath id="world-tiles" clipPathUnits="objectBoundingBox"><path></path></clipPath></defs></svg>
     <p class="follow" aria-hidden="true">Follow the work.</p>
     <section class="lane" aria-labelledby="lane-title">
@@ -43,9 +45,19 @@ function cutFrames(columns: number, rows: number) {
   return frames;
 }
 
+/**
+ * Define <opening-progress> (browser only; the markup above also renders on a
+ * server). Defining upgrades the opening already in the page.
+ */
+export function defineOpening() {
+  if (customElements.get('opening-progress')) return;
+  customElements.define('opening-progress', OpeningProgress());
+}
+
 // The opening is the first spread on the board. The board's camera owns the
 // scroll; it hands this element its dwell progress (0..1) through `progress`.
-class OpeningProgress extends HTMLElement {
+// Built on call: HTMLElement does not exist where the markup is rendered.
+const OpeningProgress = () => class extends HTMLElement {
   private release?: () => void;
   private paintAt?: (value: number) => void;
   set progress(value: number) { this.paintAt?.(value); }
@@ -56,6 +68,11 @@ class OpeningProgress extends HTMLElement {
     const follow = this.querySelector<HTMLElement>('.follow')!;
     const lane = this.querySelector<HTMLElement>('.lane')!;
     const clip = this.querySelector<SVGPathElement>('#world-tiles path')!;
+    // The lane's world only shows at the end of the opening: fetch it once the
+    // page has loaded (the portrait first), or as soon as the lane starts.
+    const world = this.querySelector<HTMLImageElement>('.world img')!;
+    const fetchWorld = () => { if (!world.getAttribute('src')) world.src = world.dataset.src!; };
+    if (document.readyState === 'complete') fetchWorld(); else window.addEventListener('load', fetchWorld, { once: true });
     const frames = cutFrames(22, 14);
     let lastFrame = -1;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -64,6 +81,7 @@ class OpeningProgress extends HTMLElement {
       // Each half of the track keeps the original 160svh scroll distance.
       const opening = Math.min(progress * 2, 1);
       const next = Math.max(progress * 2 - 1, 0);
+      if (next > 0) fetchWorld();
       const phase = motion.matches ? Number(opening >= .5) : opening;
       const advance = motion.matches ? (next < .2 ? 0 : next < .6 ? .38 : 1) : next;
       this.style.setProperty('--opening-phase', String(phase));
@@ -115,6 +133,4 @@ class OpeningProgress extends HTMLElement {
   disconnectedCallback() {
     this.release?.();
   }
-}
-
-if (!customElements.get('opening-progress')) customElements.define('opening-progress', OpeningProgress);
+};

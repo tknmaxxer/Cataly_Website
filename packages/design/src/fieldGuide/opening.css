@@ -8,20 +8,26 @@
   --next: var(--lane-phase, 0);
   --travel: clamp(0, var(--phase) * 1.3, 1);
   --wide: min(84vw, 72svh);
+  /* Where the portrait starts (full bleed, slightly pushed in) and where its
+     plate settles; phones start on the whole picture instead. */
+  --start-top: 0px; --start-height: 100%; --start-zoom: 1.32; --start-edge: 0%; --plate-top: 9svh;
+  /* Part of the sheet a phone toolbar may cover: nothing you read sits there. */
+  --hidden: var(--sheet-hidden, 0px);
   position: absolute; inset: 0; overflow: hidden; isolation: isolate;
 }
 .fg-opening :is(p, h1, h2) { margin: 0; }
 
 /* Portrait: full bleed at first, then it settles into a framed plate. */
-.fg-opening .portrait { position: absolute; left: 50%; top: calc(9svh * var(--travel)); translate: -50% 0; overflow: hidden;
+.fg-opening .portrait { position: absolute; left: 50%; top: calc(var(--start-top) + (var(--plate-top) - var(--start-top)) * var(--travel)); translate: -50% 0; overflow: hidden;
   width: calc(100% + (var(--wide) - 100%) * var(--travel));
-  height: calc(100% + (var(--wide) * 2 / 3 - 100%) * var(--travel));
+  height: calc(var(--start-height) + (var(--wide) * 2 / 3 - var(--start-height)) * var(--travel));
   --fade: calc(var(--travel) * 18%);
+  --edge: max(var(--fade), var(--start-edge));
   mask-image: linear-gradient(to right, transparent, var(--color-shade) var(--fade), var(--color-shade) calc(100% - var(--fade)), transparent),
-    linear-gradient(transparent, var(--color-shade) var(--fade), var(--color-shade) calc(100% - var(--fade)), transparent);
+    linear-gradient(transparent, var(--color-shade) var(--edge), var(--color-shade) calc(100% - var(--edge)), transparent);
   mask-composite: intersect;
 }
-.fg-opening .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 46% 37%; transform: scale(calc(1.32 - .32 * var(--travel))); transform-origin: 44% 39%; }
+.fg-opening .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 46% 37%; transform: scale(calc(var(--start-zoom) - (var(--start-zoom) - 1) * var(--travel))); transform-origin: 44% 39%; }
 .fg-opening .portrait::after {
   content: ""; position: absolute; inset: 0; opacity: calc(1 - var(--travel));
   background: linear-gradient(110deg, color-mix(in srgb, var(--color-ink) 50%, transparent), transparent 53%), linear-gradient(to top, color-mix(in srgb, var(--color-ink) 72%, transparent), transparent 35%);
@@ -30,11 +36,11 @@
 /* Intro: the verbs, the wordmark, one line of identification. */
 .fg-opening .intro { position: absolute; inset: 0; padding: var(--space-edge); transform: translateY(calc(-135svh * var(--phase))); pointer-events: none; }
 .fg-opening .verbs { position: absolute; top: calc(var(--component-bar) + var(--space-xl)); font-family: var(--type-title-family); font-size: var(--type-title-size); font-weight: var(--type-title-weight); line-height: var(--type-display-height); letter-spacing: var(--type-display-tracking); }
-.fg-opening .intro h1 { position: absolute; bottom: 7svh; left: var(--space-edge); font-family: var(--type-display-family); font-size: var(--component-intro-word); font-weight: var(--type-display-weight); line-height: 1; letter-spacing: var(--type-display-tracking); }
-.fg-opening .description { position: absolute; bottom: 4svh; font-size: var(--type-body-size); line-height: var(--type-body-height); }
+.fg-opening .intro h1 { position: absolute; bottom: calc(7svh + var(--hidden)); left: var(--space-edge); font-family: var(--type-display-family); font-size: var(--component-intro-word); font-weight: var(--type-display-weight); line-height: 1; letter-spacing: var(--type-display-tracking); }
+.fg-opening .description { position: absolute; bottom: calc(4svh + var(--hidden)); font-size: var(--type-body-size); line-height: var(--type-body-height); }
 
 /* The goal. */
-.fg-opening .request { position: absolute; inset: 60% 0 auto; padding: 0 var(--space-edge); text-align: center;
+.fg-opening .request { position: absolute; inset: 60svh 0 auto; padding: 0 var(--space-edge); text-align: center;
   opacity: min(clamp(0, (var(--phase) - .55) * 4, 1), clamp(0, 1 - var(--next) * 5, 1));
   transform: translateY(calc(10svh * (1 - var(--phase))));
 }
@@ -49,10 +55,10 @@
 .fg-opening[data-world-open] .world { clip-path: none; }
 .fg-opening .world img { display: block; height: 100%; width: min(100%, 120svh); margin-left: auto; object-fit: cover; object-position: center 32%; mask-image: linear-gradient(90deg, transparent, var(--color-shade) 32%); }
 .fg-opening .world::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, color-mix(in srgb, var(--color-ink) 90%, transparent) 0%, color-mix(in srgb, var(--color-ink) 56%, transparent) 21%, transparent 64%); }
-.fg-opening .follow { position: absolute; inset: 60% var(--space-edge) auto; text-align: center; pointer-events: none;
+.fg-opening .follow { position: absolute; inset: 60svh var(--space-edge) auto; text-align: center; pointer-events: none;
   opacity: clamp(0, min((var(--next) - .18) * 8, (.54 - var(--next)) * 9), 1);
 }
-.fg-opening .lane { position: absolute; left: var(--space-edge); right: var(--space-edge); bottom: var(--space-foot); opacity: clamp(0, (var(--next) - .53) * 8, 1); }
+.fg-opening .lane { position: absolute; left: var(--space-edge); right: var(--space-edge); bottom: calc(var(--space-foot) + var(--hidden)); opacity: clamp(0, (var(--next) - .53) * 8, 1); }
 .fg-opening .lane p { max-width: 42ch; margin-top: var(--space-md); opacity: clamp(0, (var(--next) - .84) * 8, 1); }
 
 /* Each beat's one action. */
@@ -66,10 +72,18 @@
 .fg-opening[data-world-open] .lane .guide-entry { visibility: visible; }
 .fg-opening a:focus-visible { outline: var(--component-focus-width) solid currentColor; outline-offset: var(--component-focus-offset); }
 
+/* Phones: the whole picture at its own proportion, never cropped. The
+   portrait starts as a full-width plate between the verbs and the wordmark;
+   the lane's world sits under the bar with the lane copy below it. */
 @media (max-width: 700px) {
-  .fg-opening .world img { mask-image: none; object-position: 49% top; }
-  .fg-opening .portrait { top: calc(20svh * var(--travel)); }
-  .fg-opening .portrait img { object-position: 38% 36%; }
-  .fg-opening .intro h1 { font-size: 31vw; bottom: 9svh; }
-  .fg-opening .description { bottom: 5svh; }
+  .fg-opening .screen {
+    --start-height: calc(100vw * 2 / 3); --start-zoom: 1; --start-edge: 12%; --plate-top: 20svh;
+    --start-top: max(calc(var(--component-bar) + var(--space-xl)), calc(42svh - 100vw / 3));
+  }
+  .fg-opening .world img {
+    width: 100%; height: auto; aspect-ratio: 3 / 2; margin-top: calc(var(--component-bar) + var(--space-lg));
+    mask-image: linear-gradient(transparent, var(--color-shade) 12%, var(--color-shade) 78%, transparent);
+  }
+  .fg-opening .intro h1 { font-size: 31vw; bottom: calc(9svh + var(--hidden)); }
+  .fg-opening .description { bottom: calc(5svh + var(--hidden)); }
 }

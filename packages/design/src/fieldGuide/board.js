@@ -47,6 +47,9 @@ const round2 = n => Math.round(n * 100) / 100;
 export function mountBoard({ page, stage, world, paper, track, spreads, onDwell, reduce }) {
   const abort = new AbortController();
   const { signal } = abort;
+  // Sheet art waits for the page's own load, so the opening art has the line to itself.
+  let artReady = document.readyState === "complete";
+  if (!artReady) addEventListener("load", () => { artReady = true; render(true); }, { signal, once: true });
   const sheets = spreads.filter(s => !s.overview);
   const last = spreads.length - 1;
   let W = 0, H = 0, Hs = 1, pos = [], segments = [], total = 0, overview = null;
@@ -234,10 +237,10 @@ export function mountBoard({ page, stage, world, paper, track, spreads, onDwell,
         const i = spreads.indexOf(s);
         const far = !wide && Math.min(Math.abs(i - a), Math.abs(i - b)) > 2;
         s.el.toggleAttribute("data-far", far);
-        // A sheet's art loads once the sheet can come into view. The browser's
-        // own lazy loading never fires behind the stage's clip, and low
-        // priority keeps the opening art first.
-        if (!far && !s.artRequested) {
+        // A sheet's art loads once the sheet can come into view and the page
+        // has loaded (the opening art first). The browser's own lazy loading
+        // never fires behind the stage's clip.
+        if (!far && artReady && !s.artRequested) {
           s.artRequested = true;
           for (const img of s.el.querySelectorAll('img[loading="lazy"]')) { img.fetchPriority = "low"; img.loading = "eager"; }
         }
@@ -341,12 +344,14 @@ export function mountBoard({ page, stage, world, paper, track, spreads, onDwell,
   if (location.hash) land(decodeURIComponent(location.hash.slice(1)), true);
   else { target = current = Math.min(total, scrollY / Hs); render(true); }
   stage.toggleAttribute("data-settled", true);
+  // The camera is placed: a server-rendered first frame hands over (board.css).
+  stage.toggleAttribute("data-board", true);
 
   return {
     land,
     destroy() {
       abort.abort(); resize.disconnect(); cancelAnimationFrame(frame);
-      probe.remove(); world.inert = false;
+      probe.remove(); world.inert = false; stage.removeAttribute("data-board");
     },
   };
 }
