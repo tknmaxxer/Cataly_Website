@@ -1,0 +1,800 @@
+{
+  "colors": [
+    {
+      "path": "colors.accent",
+      "value": "{colors.ruby}",
+      "resolved": "#ff5b78",
+      "css": "--color-accent"
+    },
+    {
+      "path": "colors.action",
+      "value": "{colors.light}",
+      "resolved": "#fff6f1",
+      "css": "--color-action"
+    },
+    {
+      "path": "colors.amber",
+      "value": "#f4b183",
+      "resolved": "#f4b183",
+      "css": "--color-amber"
+    },
+    {
+      "path": "colors.apricot",
+      "value": "#ffd0a0",
+      "resolved": "#ffd0a0",
+      "css": "--color-apricot"
+    },
+    {
+      "path": "colors.canvas",
+      "value": "{colors.ink}",
+      "resolved": "#1c131d",
+      "css": "--color-canvas"
+    },
+    {
+      "path": "colors.crimson",
+      "value": "#5d0b20",
+      "resolved": "#5d0b20",
+      "css": "--color-crimson"
+    },
+    {
+      "path": "colors.crimsonDeep",
+      "value": "#2a0812",
+      "resolved": "#2a0812",
+      "css": "--color-crimson-deep"
+    },
+    {
+      "path": "colors.dusk",
+      "value": "#1f1833",
+      "resolved": "#1f1833",
+      "css": "--color-dusk"
+    },
+    {
+      "path": "colors.focus",
+      "value": "{colors.ruby}",
+      "resolved": "#ff5b78",
+      "css": "--color-focus"
+    },
+    {
+      "path": "colors.ink",
+      "value": "#1c131d",
+      "resolved": "#1c131d",
+      "css": "--color-ink"
+    },
+    {
+      "path": "colors.light",
+      "value": "#fff6f1",
+      "resolved": "#fff6f1",
+      "css": "--color-light"
+    },
+    {
+      "path": "colors.lightMuted",
+      "value": "#d9c4cb",
+      "resolved": "#d9c4cb",
+      "css": "--color-light-muted"
+    },
+    {
+      "path": "colors.mint",
+      "value": "#8fe0b4",
+      "resolved": "#8fe0b4",
+      "css": "--color-mint"
+    },
+    {
+      "path": "colors.mintDeep",
+      "value": "#1d6e46",
+      "resolved": "#1d6e46",
+      "css": "--color-mint-deep"
+    },
+    {
+      "path": "colors.muted",
+      "value": "{colors.lightMuted}",
+      "resolved": "#d9c4cb",
+      "css": "--color-muted"
+    },
+    {
+      "path": "colors.onAction",
+      "value": "{colors.ink}",
+      "resolved": "#1c131d",
+      "css": "--color-on-action"
+    },
+    {
+      "path": "colors.paper",
+      "value": "#fff9f3",
+      "resolved": "#fff9f3",
+      "css": "--color-paper"
+    },
+    {
+      "path": "colors.paperInk",
+      "value": "#2a1420",
+      "resolved": "#2a1420",
+      "css": "--color-paper-ink"
+    },
+    {
+      "path": "colors.paperMark",
+      "value": "#e9d3cb",
+      "resolved": "#e9d3cb",
+      "css": "--color-paper-mark"
+    },
+    {
+      "path": "colors.paperQuiet",
+      "value": "#6b4a58",
+      "resolved": "#6b4a58",
+      "css": "--color-paper-quiet"
+    },
+    {
+      "path": "colors.rose",
+      "value": "#f3e7e1",
+      "resolved": "#f3e7e1",
+      "css": "--color-rose"
+    },
+    {
+      "path": "colors.roseMuted",
+      "value": "#5e3d4f",
+      "resolved": "#5e3d4f",
+      "css": "--color-rose-muted"
+    },
+    {
+      "path": "colors.ruby",
+      "value": "#ff5b78",
+      "resolved": "#ff5b78",
+      "css": "--color-ruby"
+    },
+    {
+      "path": "colors.rubyDeep",
+      "value": "#a80c2a",
+      "resolved": "#a80c2a",
+      "css": "--color-ruby-deep"
+    },
+    {
+      "path": "colors.shade",
+      "value": "#12060c",
+      "resolved": "#12060c",
+      "css": "--color-shade"
+    },
+    {
+      "path": "colors.stroke",
+      "value": "{colors.paperMark}",
+      "resolved": "#e9d3cb",
+      "css": "--color-stroke"
+    },
+    {
+      "path": "colors.text",
+      "value": "{colors.light}",
+      "resolved": "#fff6f1",
+      "css": "--color-text"
+    },
+    {
+      "path": "colors.wine",
+      "value": "#2b1226",
+      "resolved": "#2b1226",
+      "css": "--color-wine"
+    }
+  ],
+  "typography": [
+    {
+      "path": "typography.body.family",
+      "value": "\"DM Sans\", system-ui, sans-serif",
+      "resolved": "\"DM Sans\", system-ui, sans-serif",
+      "css": "--type-body-family"
+    },
+    {
+      "path": "typography.body.height",
+      "value": 1.6,
+      "resolved": 1.6,
+      "css": "--type-body-height"
+    },
+    {
+      "path": "typography.body.size",
+      "value": "1rem",
+      "resolved": "1rem",
+      "css": "--type-body-size"
+    },
+    {
+      "path": "typography.body.tracking",
+      "value": "normal",
+      "resolved": "normal",
+      "css": "--type-body-tracking"
+    },
+    {
+      "path": "typography.body.weight",
+      "value": 400,
+      "resolved": 400,
+      "css": "--type-body-weight"
+    },
+    {
+      "path": "typography.caption.family",
+      "value": "\"DM Sans\", system-ui, sans-serif",
+      "resolved": "\"DM Sans\", system-ui, sans-serif",
+      "css": "--type-caption-family"
+    },
+    {
+      "path": "typography.caption.height",
+      "value": 1.4,
+      "resolved": 1.4,
+      "css": "--type-caption-height"
+    },
+    {
+      "path": "typography.caption.size",
+      "value": ".8125rem",
+      "resolved": ".8125rem",
+      "css": "--type-caption-size"
+    },
+    {
+      "path": "typography.caption.tracking",
+      "value": ".01em",
+      "resolved": ".01em",
+      "css": "--type-caption-tracking"
+    },
+    {
+      "path": "typography.caption.weight",
+      "value": 500,
+      "resolved": 500,
+      "css": "--type-caption-weight"
+    },
+    {
+      "path": "typography.code.family",
+      "value": "\"JetBrains Mono\", ui-monospace, monospace",
+      "resolved": "\"JetBrains Mono\", ui-monospace, monospace",
+      "css": "--type-code-family"
+    },
+    {
+      "path": "typography.code.height",
+      "value": 1.5,
+      "resolved": 1.5,
+      "css": "--type-code-height"
+    },
+    {
+      "path": "typography.code.size",
+      "value": ".9375rem",
+      "resolved": ".9375rem",
+      "css": "--type-code-size"
+    },
+    {
+      "path": "typography.code.tracking",
+      "value": "normal",
+      "resolved": "normal",
+      "css": "--type-code-tracking"
+    },
+    {
+      "path": "typography.code.weight",
+      "value": 500,
+      "resolved": 500,
+      "css": "--type-code-weight"
+    },
+    {
+      "path": "typography.display.family",
+      "value": "\"Bodoni Moda\", Georgia, serif",
+      "resolved": "\"Bodoni Moda\", Georgia, serif",
+      "css": "--type-display-family"
+    },
+    {
+      "path": "typography.display.height",
+      "value": 0.98,
+      "resolved": 0.98,
+      "css": "--type-display-height"
+    },
+    {
+      "path": "typography.display.size",
+      "value": "clamp(3rem, 8.4vw, 8.4rem)",
+      "resolved": "clamp(3rem, 8.4vw, 8.4rem)",
+      "css": "--type-display-size"
+    },
+    {
+      "path": "typography.display.tracking",
+      "value": "-.055em",
+      "resolved": "-.055em",
+      "css": "--type-display-tracking"
+    },
+    {
+      "path": "typography.display.weight",
+      "value": 700,
+      "resolved": 700,
+      "css": "--type-display-weight"
+    },
+    {
+      "path": "typography.lead.family",
+      "value": "\"Bodoni Moda\", Georgia, serif",
+      "resolved": "\"Bodoni Moda\", Georgia, serif",
+      "css": "--type-lead-family"
+    },
+    {
+      "path": "typography.lead.height",
+      "value": 1.12,
+      "resolved": 1.12,
+      "css": "--type-lead-height"
+    },
+    {
+      "path": "typography.lead.size",
+      "value": "clamp(1.5rem, 2.3vw, 2.125rem)",
+      "resolved": "clamp(1.5rem, 2.3vw, 2.125rem)",
+      "css": "--type-lead-size"
+    },
+    {
+      "path": "typography.lead.tracking",
+      "value": "-.025em",
+      "resolved": "-.025em",
+      "css": "--type-lead-tracking"
+    },
+    {
+      "path": "typography.lead.weight",
+      "value": 700,
+      "resolved": 700,
+      "css": "--type-lead-weight"
+    },
+    {
+      "path": "typography.numeral.family",
+      "value": "\"DM Sans\", system-ui, sans-serif",
+      "resolved": "\"DM Sans\", system-ui, sans-serif",
+      "css": "--type-numeral-family"
+    },
+    {
+      "path": "typography.numeral.height",
+      "value": 1,
+      "resolved": 1,
+      "css": "--type-numeral-height"
+    },
+    {
+      "path": "typography.numeral.size",
+      "value": "clamp(2.5rem, 4.4vw, 4rem)",
+      "resolved": "clamp(2.5rem, 4.4vw, 4rem)",
+      "css": "--type-numeral-size"
+    },
+    {
+      "path": "typography.numeral.tracking",
+      "value": "-.03em",
+      "resolved": "-.03em",
+      "css": "--type-numeral-tracking"
+    },
+    {
+      "path": "typography.numeral.weight",
+      "value": 500,
+      "resolved": 500,
+      "css": "--type-numeral-weight"
+    },
+    {
+      "path": "typography.small.family",
+      "value": "\"DM Sans\", system-ui, sans-serif",
+      "resolved": "\"DM Sans\", system-ui, sans-serif",
+      "css": "--type-small-family"
+    },
+    {
+      "path": "typography.small.height",
+      "value": 1.45,
+      "resolved": 1.45,
+      "css": "--type-small-height"
+    },
+    {
+      "path": "typography.small.size",
+      "value": ".875rem",
+      "resolved": ".875rem",
+      "css": "--type-small-size"
+    },
+    {
+      "path": "typography.small.tracking",
+      "value": "normal",
+      "resolved": "normal",
+      "css": "--type-small-tracking"
+    },
+    {
+      "path": "typography.small.weight",
+      "value": 500,
+      "resolved": 500,
+      "css": "--type-small-weight"
+    },
+    {
+      "path": "typography.subhead.family",
+      "value": "\"DM Sans\", system-ui, sans-serif",
+      "resolved": "\"DM Sans\", system-ui, sans-serif",
+      "css": "--type-subhead-family"
+    },
+    {
+      "path": "typography.subhead.height",
+      "value": 1.25,
+      "resolved": 1.25,
+      "css": "--type-subhead-height"
+    },
+    {
+      "path": "typography.subhead.size",
+      "value": "1.375rem",
+      "resolved": "1.375rem",
+      "css": "--type-subhead-size"
+    },
+    {
+      "path": "typography.subhead.tracking",
+      "value": "-.01em",
+      "resolved": "-.01em",
+      "css": "--type-subhead-tracking"
+    },
+    {
+      "path": "typography.subhead.weight",
+      "value": 500,
+      "resolved": 500,
+      "css": "--type-subhead-weight"
+    },
+    {
+      "path": "typography.title.family",
+      "value": "\"Bodoni Moda\", Georgia, serif",
+      "resolved": "\"Bodoni Moda\", Georgia, serif",
+      "css": "--type-title-family"
+    },
+    {
+      "path": "typography.title.height",
+      "value": 1.02,
+      "resolved": 1.02,
+      "css": "--type-title-height"
+    },
+    {
+      "path": "typography.title.size",
+      "value": "clamp(2.25rem, 4.1vw, 4.25rem)",
+      "resolved": "clamp(2.25rem, 4.1vw, 4.25rem)",
+      "css": "--type-title-size"
+    },
+    {
+      "path": "typography.title.tracking",
+      "value": "-.04em",
+      "resolved": "-.04em",
+      "css": "--type-title-tracking"
+    },
+    {
+      "path": "typography.title.weight",
+      "value": 700,
+      "resolved": 700,
+      "css": "--type-title-weight"
+    }
+  ],
+  "rounded": [
+    {
+      "path": "rounded.control",
+      "value": "10px",
+      "resolved": "10px",
+      "css": "--radius-control"
+    },
+    {
+      "path": "rounded.round",
+      "value": "999px",
+      "resolved": "999px",
+      "css": "--radius-round"
+    },
+    {
+      "path": "rounded.sheet",
+      "value": "18px",
+      "resolved": "18px",
+      "css": "--radius-sheet"
+    },
+    {
+      "path": "rounded.slip",
+      "value": "4px",
+      "resolved": "4px",
+      "css": "--radius-slip"
+    }
+  ],
+  "spacing": [
+    {
+      "path": "spacing.edge",
+      "value": "clamp(1.5rem, 6vw, 7rem)",
+      "resolved": "clamp(1.5rem, 6vw, 7rem)",
+      "css": "--space-edge"
+    },
+    {
+      "path": "spacing.foot",
+      "value": "clamp(2rem, 7svh, 5rem)",
+      "resolved": "clamp(2rem, 7svh, 5rem)",
+      "css": "--space-foot"
+    },
+    {
+      "path": "spacing.huge",
+      "value": "4rem",
+      "resolved": "4rem",
+      "css": "--space-huge"
+    },
+    {
+      "path": "spacing.lg",
+      "value": "1.5rem",
+      "resolved": "1.5rem",
+      "css": "--space-lg"
+    },
+    {
+      "path": "spacing.md",
+      "value": "1rem",
+      "resolved": "1rem",
+      "css": "--space-md"
+    },
+    {
+      "path": "spacing.ms",
+      "value": ".75rem",
+      "resolved": ".75rem",
+      "css": "--space-ms"
+    },
+    {
+      "path": "spacing.sm",
+      "value": ".5rem",
+      "resolved": ".5rem",
+      "css": "--space-sm"
+    },
+    {
+      "path": "spacing.top",
+      "value": "clamp(5.5rem, 15svh, 10rem)",
+      "resolved": "clamp(5.5rem, 15svh, 10rem)",
+      "css": "--space-top"
+    },
+    {
+      "path": "spacing.vast",
+      "value": "6rem",
+      "resolved": "6rem",
+      "css": "--space-vast"
+    },
+    {
+      "path": "spacing.xl",
+      "value": "2rem",
+      "resolved": "2rem",
+      "css": "--space-xl"
+    },
+    {
+      "path": "spacing.xs",
+      "value": ".25rem",
+      "resolved": ".25rem",
+      "css": "--space-xs"
+    },
+    {
+      "path": "spacing.xxl",
+      "value": "3rem",
+      "resolved": "3rem",
+      "css": "--space-xxl"
+    }
+  ],
+  "motion": [
+    {
+      "path": "motion.duration.instant",
+      "value": "70ms",
+      "resolved": "70ms",
+      "css": "--motion-duration-instant"
+    },
+    {
+      "path": "motion.duration.long",
+      "value": "400ms",
+      "resolved": "400ms",
+      "css": "--motion-duration-long"
+    },
+    {
+      "path": "motion.duration.medium",
+      "value": "240ms",
+      "resolved": "240ms",
+      "css": "--motion-duration-medium"
+    },
+    {
+      "path": "motion.duration.quick",
+      "value": "110ms",
+      "resolved": "110ms",
+      "css": "--motion-duration-quick"
+    },
+    {
+      "path": "motion.duration.short",
+      "value": "150ms",
+      "resolved": "150ms",
+      "css": "--motion-duration-short"
+    },
+    {
+      "path": "motion.duration.signature",
+      "value": "1350ms",
+      "resolved": "1350ms",
+      "css": "--motion-duration-signature"
+    },
+    {
+      "path": "motion.easing.expressive.entrance",
+      "value": "cubic-bezier(.2,.7,.2,1)",
+      "resolved": "cubic-bezier(.2,.7,.2,1)",
+      "css": "--motion-easing-expressive-entrance"
+    },
+    {
+      "path": "motion.easing.expressive.exit",
+      "value": "cubic-bezier(.5,0,.75,0)",
+      "resolved": "cubic-bezier(.5,0,.75,0)",
+      "css": "--motion-easing-expressive-exit"
+    },
+    {
+      "path": "motion.easing.expressive.standard",
+      "value": "cubic-bezier(.4,0,.2,1)",
+      "resolved": "cubic-bezier(.4,0,.2,1)",
+      "css": "--motion-easing-expressive-standard"
+    },
+    {
+      "path": "motion.easing.productive.entrance",
+      "value": "cubic-bezier(0,0,.2,1)",
+      "resolved": "cubic-bezier(0,0,.2,1)",
+      "css": "--motion-easing-productive-entrance"
+    },
+    {
+      "path": "motion.easing.productive.exit",
+      "value": "cubic-bezier(.4,0,1,1)",
+      "resolved": "cubic-bezier(.4,0,1,1)",
+      "css": "--motion-easing-productive-exit"
+    },
+    {
+      "path": "motion.easing.productive.standard",
+      "value": "cubic-bezier(.2,0,0,1)",
+      "resolved": "cubic-bezier(.2,0,0,1)",
+      "css": "--motion-easing-productive-standard"
+    }
+  ],
+  "components": [
+    {
+      "path": "components.bar",
+      "value": "4.5rem",
+      "resolved": "4.5rem",
+      "css": "--component-bar"
+    },
+    {
+      "path": "components.boardGap",
+      "value": ".18",
+      "resolved": ".18",
+      "css": "--component-board-gap"
+    },
+    {
+      "path": "components.boardLiftArt",
+      "value": "18",
+      "resolved": "18",
+      "css": "--component-board-lift-art"
+    },
+    {
+      "path": "components.boardLiftHead",
+      "value": "110",
+      "resolved": "110",
+      "css": "--component-board-lift-head"
+    },
+    {
+      "path": "components.boardLiftStates",
+      "value": "64",
+      "resolved": "64",
+      "css": "--component-board-lift-states"
+    },
+    {
+      "path": "components.boardOverview",
+      "value": ".24",
+      "resolved": ".24",
+      "css": "--component-board-overview"
+    },
+    {
+      "path": "components.boardPerspective",
+      "value": "1500px",
+      "resolved": "1500px",
+      "css": "--component-board-perspective"
+    },
+    {
+      "path": "components.boardPull",
+      "value": ".42",
+      "resolved": ".42",
+      "css": "--component-board-pull"
+    },
+    {
+      "path": "components.boardPullNarrow",
+      "value": ".3",
+      "resolved": ".3",
+      "css": "--component-board-pull-narrow"
+    },
+    {
+      "path": "components.boardSmoothing",
+      "value": "95",
+      "resolved": "95",
+      "css": "--component-board-smoothing"
+    },
+    {
+      "path": "components.boardTile",
+      "value": "96px 92px",
+      "resolved": "96px 92px",
+      "css": "--component-board-tile"
+    },
+    {
+      "path": "components.boardTilt",
+      "value": "10",
+      "resolved": "10",
+      "css": "--component-board-tilt"
+    },
+    {
+      "path": "components.boardTiltNarrow",
+      "value": "6",
+      "resolved": "6",
+      "css": "--component-board-tilt-narrow"
+    },
+    {
+      "path": "components.boardTravel",
+      "value": ".95",
+      "resolved": ".95",
+      "css": "--component-board-travel"
+    },
+    {
+      "path": "components.column",
+      "value": "min(40vw, 34rem)",
+      "resolved": "min(40vw, 34rem)",
+      "css": "--component-column"
+    },
+    {
+      "path": "components.focusOffset",
+      "value": "3px",
+      "resolved": "3px",
+      "css": "--component-focus-offset"
+    },
+    {
+      "path": "components.focusWidth",
+      "value": "2px",
+      "resolved": "2px",
+      "css": "--component-focus-width"
+    },
+    {
+      "path": "components.introRuntime",
+      "value": "2200ms",
+      "resolved": "2200ms",
+      "css": "--component-intro-runtime"
+    },
+    {
+      "path": "components.introSkipSize",
+      "value": ".875rem",
+      "resolved": ".875rem",
+      "css": "--component-intro-skip-size"
+    },
+    {
+      "path": "components.introStroke",
+      "value": "2px",
+      "resolved": "2px",
+      "css": "--component-intro-stroke"
+    },
+    {
+      "path": "components.introWord",
+      "value": "clamp(4rem, 19vw, 27rem)",
+      "resolved": "clamp(4rem, 19vw, 27rem)",
+      "css": "--component-intro-word"
+    },
+    {
+      "path": "components.line",
+      "value": "1px",
+      "resolved": "1px",
+      "css": "--component-line"
+    },
+    {
+      "path": "components.measure",
+      "value": "34rem",
+      "resolved": "34rem",
+      "css": "--component-measure"
+    },
+    {
+      "path": "components.openingPaper",
+      "value": "{colors.paper}",
+      "resolved": "#fff9f3",
+      "css": "--component-opening-paper"
+    },
+    {
+      "path": "components.openingWeight",
+      "value": 700,
+      "resolved": 700,
+      "css": "--component-opening-weight"
+    },
+    {
+      "path": "components.paperShadow",
+      "value": "0 24px 48px -24px color-mix(in srgb, var(--color-shade) 70%, transparent)",
+      "resolved": "0 24px 48px -24px color-mix(in srgb, var(--color-shade) 70%, transparent)",
+      "css": "--component-paper-shadow"
+    },
+    {
+      "path": "components.scrim",
+      "value": "linear-gradient(to right, color-mix(in srgb, var(--scene-bg) 92%, transparent) 0%, color-mix(in srgb, var(--scene-bg) 72%, transparent) 34%, transparent 62%)",
+      "resolved": "linear-gradient(to right, color-mix(in srgb, var(--scene-bg) 92%, transparent) 0%, color-mix(in srgb, var(--scene-bg) 72%, transparent) 34%, transparent 62%)",
+      "css": "--component-scrim"
+    },
+    {
+      "path": "components.scrimNarrow",
+      "value": "linear-gradient(to bottom, color-mix(in srgb, var(--scene-bg) 70%, transparent), transparent 24% 40%, color-mix(in srgb, var(--scene-bg) 88%, transparent) 66%, var(--scene-bg) 86%)",
+      "resolved": "linear-gradient(to bottom, color-mix(in srgb, var(--scene-bg) 70%, transparent), transparent 24% 40%, color-mix(in srgb, var(--scene-bg) 88%, transparent) 66%, var(--scene-bg) 86%)",
+      "css": "--component-scrim-narrow"
+    },
+    {
+      "path": "components.sheetShadow",
+      "value": "0 50px 90px -40px color-mix(in srgb, var(--color-paper-ink) 60%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--color-paper-ink) 40%, transparent)",
+      "resolved": "0 50px 90px -40px color-mix(in srgb, var(--color-paper-ink) 60%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--color-paper-ink) 40%, transparent)",
+      "css": "--component-sheet-shadow"
+    },
+    {
+      "path": "components.target",
+      "value": "2.75rem",
+      "resolved": "2.75rem",
+      "css": "--component-target"
+    }
+  ]
+}
