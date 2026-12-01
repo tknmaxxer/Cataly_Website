@@ -14,7 +14,7 @@ const portrait = c => `<img class="fg-portrait" src="${c.art}" alt="" width="153
 const exposure = c => c.id === "lanes" ? `<div class="exposure">${[0, 1, 2, 3].map(n => `<div class="negative" style="--n:${n}">${portrait(c)}</div>`).join("")}</div>` : "";
 
 /** @param {import("./content.js").Chapter} c */
-export const sheetHtml = c => `<section class="fg-chapter" id="${c.id}" data-theme="${c.theme}" data-col="${c.col}"${c.whole ? " data-whole" : ""} aria-labelledby="${c.id}-title" style="--focal-phone:${c.focal};--count:${c.states.length}">
+export const sheetHtml = c => `<section class="fg-chapter" id="${c.id}" data-theme="${c.theme}" data-col="${c.col}"${c.whole ? " data-whole" : ""} aria-labelledby="${c.id}-title" style="--count:${c.states.length}">
   <div class="fg-screen">
     <div class="fg-bg" aria-hidden="true">${portrait(c)}${exposure(c)}</div>
     <div class="fg-column">
@@ -47,6 +47,30 @@ export function beats(root) {
     set(0);
     return { el, count: panels.length, set, get state() { return state; } };
   });
+}
+
+/**
+ * Keep every beat inside its sheet. Where a column's tallest beat needs more
+ * height than the sheet gives it (the shortest phones, after sheet.css has
+ * already tightened them), the column is zoomed down just enough, never below
+ * 85%. Refits when the page changes size; returns cleanup.
+ */
+export function fitSheets(root) {
+  const columns = [...root.querySelectorAll(".fg-chapter .fg-column")];
+  const fit = () => columns.forEach(col => {
+    col.style.zoom = "";
+    const states = col.querySelector(".fg-states");
+    const rows = [...col.children];
+    const tallest = Math.max(...[...states.children].map(s => s.scrollHeight));
+    const gap = parseFloat(getComputedStyle(col).rowGap) || 0;
+    const need = rows.reduce((h, row) => h + (row === states ? tallest : row.offsetHeight), 0) + gap * (rows.length - 1);
+    if (need > col.clientHeight + 1) col.style.zoom = String(Math.max(.85, Math.floor(col.clientHeight / need * 1000) / 1000));
+  });
+  fit();
+  const resize = new ResizeObserver(fit);
+  resize.observe(root);
+  document.fonts.ready.then(fit);
+  return () => { resize.disconnect(); columns.forEach(col => { col.style.zoom = ""; }); };
 }
 
 /** Wire every instrument inside `root`; returns one cleanup. */

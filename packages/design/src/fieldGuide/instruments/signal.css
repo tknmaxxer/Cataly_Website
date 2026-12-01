@@ -29,3 +29,6 @@
 @media (max-width: 900px) and (max-height: 760px) {
   .cti-hub q { font: var(--type-subhead-weight) var(--type-subhead-size) / var(--type-subhead-height) var(--type-subhead-family); }
 }
+@media (max-width: 900px) and (max-height: 600px) {
+  .cti-sentence button { font: var(--type-subhead-weight) var(--type-subhead-size) / var(--type-subhead-height) var(--type-subhead-family); }
+}

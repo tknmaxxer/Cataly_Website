@@ -1,7 +1,9 @@
 ---
 import { getImage } from "astro:assets";
-import { Homepage } from "cataly-website-design";
+import { introGate, pageHtml } from "cataly-website-design/field-guide";
+import "cataly-website-design/styles.css";
 import openingArt from "cataly-website-design/assets/cataly-opening.webp";
+import wordmarkFont from "cataly-website-design/assets/bodoni-moda-latin-700.woff2?url";
 
 const title = "Cataly — an AI teammate for software work";
 const description = "Cataly is an open-source AI teammate for software work. Give it a goal in your Discord, Telegram or Slack room; it works in lanes and brings back evidence.";
@@ -23,6 +25,9 @@ const socialImageAlt = "Cataly with crimson eyes, overlooking a city at dusk";
     <link rel="canonical" href={canonical.href} />
     <link rel="icon" type="image/svg+xml" href="/cataly.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <!-- The wordmark (loader and opening) is the largest text in the first frame:
+         loaded with the CSS, it never swaps in late and shifts the layout. -->
+    <link rel="preload" href={wordmarkFont} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Cataly" />
     <meta property="og:locale" content="en_US" />
@@ -39,9 +44,15 @@ const socialImageAlt = "Cataly with crimson eyes, overlooking a city at dusk";
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />
     <meta name="twitter:image:alt" content={socialImageAlt} />
+    <!-- Decides before the first paint whether the first-visit loader plays. -->
+    <script is:inline set:html={introGate}></script>
   </head>
   <body>
-    <!-- The field guide defines a custom element when it loads, so it renders in the browser only. -->
-    <Homepage client:only="react" />
+    <!-- Rendered here, so the first frame needs no script; the board mounts on it. -->
+    <div class="fg fg-page" data-ground="dark" set:html={pageHtml()}></div>
+    <script>
+      import { mountFieldGuide } from "cataly-website-design/field-guide";
+      mountFieldGuide(document.querySelector<HTMLElement>(".fg-page")!);
+    </script>
   </body>
 </html>

@@ -11,17 +11,29 @@
    "file": "cataly-portrait.webp",
    "origin": "Reference-guided illustration generated from the same owner-supplied character sheets",
    "purpose": "Editorial inset, decorative"
+  },
+  {
+   "file": "cataly-opening-768.webp",
+   "origin": "Resized from cataly-opening.webp to 768x512 (Lanczos, WebP quality 82)",
+   "sha256": "9dc4e17d89cbfd427c371b23ceb9cee479a3a9cb571ad0f42f9ce6c913a99da8",
+   "purpose": "Smaller source for the opening portrait on phones (srcset)."
+  },
+  {
+   "file": "cataly-opening-1152.webp",
+   "origin": "Resized from cataly-opening.webp to 1152x768 (Lanczos, WebP quality 82)",
+   "sha256": "7203e0689d275a24abdb62b2bb620a7cc3d17c79e589ffdabd7c7a591f400d9c",
+   "purpose": "Smaller source for the opening portrait on phones (srcset)."
   }
  ],
  "fonts": [
   {
    "family": "Bodoni Moda",
-   "source": "https://fonts.google.com/specimen/Bodoni+Moda",
+   "source": "https://fonts.google.com/specimen/Bodoni+Moda (latin woff2 from @fontsource/bodoni-moda 5.3.0)",
    "license": "LICENSE.bodonimoda"
   },
   {
    "family": "DM Sans",
-   "source": "https://fonts.google.com/specimen/DM+Sans",
+   "source": "https://fonts.google.com/specimen/DM+Sans (latin woff2 from @fontsource/dm-sans 5.3.0)",
    "license": "LICENSE.dmsans"
   },
   {

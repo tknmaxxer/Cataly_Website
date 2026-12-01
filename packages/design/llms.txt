@@ -12,8 +12,8 @@ src/fieldGuide/content.js — chapter copy, art and structure in reading order.
 src/fieldGuide/sheet.js, sheet.css — one chapter sheet, its beats and layout.
 src/fieldGuide/opening.ts, opening.css — the opening sheet and loader hookup.
 src/fieldGuide/instruments/ — install, fit, brief, sentence, room, lanes, evidence, approval, ops, workers; base.css holds shared primitives.
-src/components/Homepage.tsx, Sheet.tsx — React wrappers used by Storybook and the site.
-src/components/openingIntro.ts, intro.css — first-visit loader.
+src/components/Homepage.tsx, Sheet.tsx — React wrappers for Storybook (the site renders pageHtml() on the server instead).
+src/components/openingIntro.ts, intro.css — first-visit loader: server-rendered markup (declarative shadow root) and the <head> gate that decides it before the first paint.
 src/assets/ — imagery, fonts, licences and provenance (assets.json).
 stories/ — foundations, per-sheet stories, instrument interaction stories, the full page.
 test/tokens.test.ts — token freshness and literal checks.

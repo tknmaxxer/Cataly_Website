@@ -19,13 +19,13 @@ import { controlArt } from "./instruments/control.js";
 /**
  * @typedef {{ h: string, p: string, art: string }} Beat
  * @typedef {{ id: string, title: string, art: string, theme: string, col: "left" | "right",
- *   whole?: boolean, focal: string, states: Beat[] }} Chapter
+ *   whole?: boolean, states: Beat[] }} Chapter
  */
 
 /** @type {Chapter[]} */
 export const chapters = [
   {
-    id: "get-started", title: "Get started.", art: sceneInstall, theme: "dusk", col: "left", focal: "78%",
+    id: "get-started", title: "Get started.", art: sceneInstall, theme: "dusk", col: "left",
     states: [
       {
         h: "Pick one install, then run setup",
@@ -40,7 +40,7 @@ export const chapters = [
     ],
   },
   {
-    id: "example", title: "Give it an outcome, not a script.", art: sceneRequest, theme: "ink", col: "left", focal: "72%",
+    id: "example", title: "Give it an outcome, not a script.", art: sceneRequest, theme: "ink", col: "left",
     states: [
       {
         h: "A goal, in your own words",
@@ -55,7 +55,7 @@ export const chapters = [
     ],
   },
   {
-    id: "channels", title: "Write in a room. The lead picks it up.", art: sceneChannels, theme: "wine", col: "left", focal: "66%",
+    id: "channels", title: "Write in a room. The lead picks it up.", art: sceneChannels, theme: "wine", col: "left",
     states: [
       {
         h: "A request arrives",
@@ -65,7 +65,7 @@ export const chapters = [
     ],
   },
   {
-    id: "lanes", title: "Big work gets its own lane.", art: sceneLanes, theme: "dusk", col: "left", whole: true, focal: "55%",
+    id: "lanes", title: "Big work gets its own lane.", art: sceneLanes, theme: "dusk", col: "left", whole: true,
     states: [
       {
         h: "A lane is a session with a job",
@@ -75,7 +75,7 @@ export const chapters = [
     ],
   },
   {
-    id: "proof", title: "Done is checked, not claimed.", art: sceneEvidence, theme: "rose", col: "right", whole: true, focal: "70%",
+    id: "proof", title: "Done is checked, not claimed.", art: sceneEvidence, theme: "rose", col: "right", whole: true,
     states: [
       {
         h: "A lane saying it is done is not proof",
@@ -85,7 +85,7 @@ export const chapters = [
     ],
   },
   {
-    id: "control", title: "You stay in control.", art: sceneApproval, theme: "ink", col: "left", focal: "40%",
+    id: "control", title: "You stay in control.", art: sceneApproval, theme: "ink", col: "left",
     states: [
       {
         h: "Permission is not proof",
@@ -95,7 +95,7 @@ export const chapters = [
     ],
   },
   {
-    id: "ops", title: "One quiet room for status.", art: sceneOps, theme: "wine", col: "right", focal: "22%",
+    id: "ops", title: "One quiet room for status.", art: sceneOps, theme: "wine", col: "right",
     states: [
       {
         h: "Only post what changed",
@@ -105,7 +105,7 @@ export const chapters = [
     ],
   },
   {
-    id: "workers", title: "More machines, one hub.", art: sceneEnvironment, theme: "dusk", col: "left", focal: "68%",
+    id: "workers", title: "More machines, one hub.", art: sceneEnvironment, theme: "dusk", col: "left",
     states: [
       {
         h: "Other machines become workers",
