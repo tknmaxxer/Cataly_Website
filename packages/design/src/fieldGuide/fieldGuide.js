@@ -8,11 +8,30 @@ import { mountBoard } from "./board.js";
 
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-// Board layout in sheet units (top-left corner of each sheet). The path turns
-// right, down, left and back, so no two camera moves look alike.
-const layout = [[0, 0], [1, .22], [1, 1.36], [0, 1.52], [0, 2.66], [1, 2.84], [2, 2.7], [2, 3.86], [1, 4.02]];
-// How each sheet arrives (board.js MOVES), chosen with the direction of the move.
-const moves = ["lift", "flip", "whip", "mosaic", "dive", "spin", "rise", "deal"];
+// Board layouts in sheet units (top-left corner of each sheet, opening first).
+// The sheets lie along the stroke of a C, Cataly's initial: from the top
+// right leftwards, down the left side, then rightwards along the foot. The
+// camera writes the letter as the page is read, and the closing overview
+// shows it whole. The sheets sit edge to edge, so every move goes to the
+// neighbour already in view at the edge of the last one.
+// Two strokes of the same letter: a tall one for landscape sheets and a wide
+// one for the portrait sheets of a phone. board.js takes whichever comes out
+// closer to a round C at the screen's own proportion. Each move's kind
+// (board.js MOVES) suits its direction: pans along the top and the foot,
+// falls down the side, and the bends taken from above, rising or by turning
+// the paper.
+const paths = [
+  {
+    at: [[3, 0], [2, 0], [1, 0], [0, 1], [0, 2], [0, 3], [1, 4], [2, 4], [3, 4]],
+    moves: ["lift", "whip", "dive", "flip", "rise", "spin", "mosaic", "deal"],
+  },
+  {
+    at: [[4, 0], [3, 0], [2, 0], [1, 0], [0, 1], [1, 2], [2, 2], [3, 2], [4, 2]],
+    moves: ["lift", "whip", "dive", "rise", "spin", "flip", "mosaic", "deal"],
+  },
+];
+// Width over height of a round C.
+const roundC = .85;
 
 const closingHtml = `<section class="fg-closing" id="start" aria-labelledby="start-title" inert>
   <h2 id="start-title">Give Cataly its first goal.</h2>
@@ -52,10 +71,11 @@ export function mountFieldGuide(page) {
   const stopInstruments = mountInstruments(page);
   const sheets = beats(guide);
   const layers = (el, head, states, bg) => ({ head: el.querySelector(head), states: states && el.querySelector(states), bg: el.querySelector(bg) });
+  // Where each sheet lies and how it arrives come from the path the board picks.
   const spreads = [
-    { el: opening, at: layout[0], dwell: 3.2, ground: "dark", layers: layers(opening, ".lane", ".request", ".portrait") },
-    ...sheets.map((s, i) => ({
-      el: s.el, at: layout[i + 1], dwell: .35 + s.count * .75, move: moves[i],
+    { el: opening, dwell: 3.2, ground: "dark", layers: layers(opening, ".lane", ".request", ".portrait") },
+    ...sheets.map(s => ({
+      el: s.el, dwell: .35 + s.count * .75,
       ground: s.el.dataset.theme === "rose" ? "rose" : "dark",
       // Whole-scene sheets lift their title and art only (see board.css).
       layers: layers(s.el, ".fg-head", s.el.hasAttribute("data-whole") ? null : ".fg-states", ".fg-bg"),
@@ -67,7 +87,7 @@ export function mountFieldGuide(page) {
     world: page.querySelector(".cv-world"),
     paper: page.querySelector(".cv-paper"),
     track: page.querySelector(".cv-track"),
-    spreads,
+    spreads, paths, roundC,
     reduce: matchMedia("(prefers-reduced-motion: reduce)"),
     onDwell(i, f) {
       // The opening plays through 80% of its dwell, then holds the lane and

@@ -6,6 +6,12 @@ const methods = [
   ['bun', 'Bun', 'Bun', 'bun add --global cataly'],
 ];
 
+// The fit check: one row of keys per question, the answer below them.
+const choices = [
+  ['os', 'System', [['linux', 'Linux'], ['macos', 'macOS'], ['windows', 'Windows']]],
+  ['arch', 'Processor', [['x86_64', 'x86_64'], ['arm64', 'arm64']]],
+];
+
 export const art = {
   install: `<div class="st-install ct-strip" data-instrument="get-started">
     <fieldset class="ct-methods">
@@ -17,26 +23,27 @@ export const art = {
     <ul class="fg-links"><li><a href="https://github.com/vntrevx/Cataly#get-started">Read the setup guide</a></li><li><a href="https://github.com/vntrevx/Cataly/releases/latest">Latest release</a></li></ul>
   </div>`,
   fit: `<section class="ct-ticket" data-instrument="fit" data-verdict="most" aria-label="System compatibility check">
-    <div class="ct-fields">
-      <label class="ct-os fg-label">System<select class="fg-field" name="os"><option value="linux">Linux</option><option value="macos">macOS</option><option value="windows">Windows</option></select></label>
-      <label class="ct-arch fg-label">Processor<select class="fg-field" name="arch"><option value="x86_64">x86_64</option><option value="arm64">arm64</option></select></label>
+    <div class="ct-pick">${choices.map(([name, label, options]) => `
+      <span class="fg-label" id="ct-${name}-label">${label}</span>
+      <div class="ct-tabs" role="radiogroup" aria-labelledby="ct-${name}-label">${options.map(([value, text], i) => `<label class="fg-key"><input type="radio" name="${name}" value="${value}" ${i ? '' : 'checked'}>${text}</label>`).join('')}</div>`).join('')}
     </div>
-    <output class="ct-stub" aria-live="polite" aria-atomic="true"><span class="ct-route">Linux / x86_64</span><strong class="fg-status">Most used</strong></output>
+    <output class="ct-stub" aria-live="polite" aria-atomic="true"><span class="ct-route">Linux on x86_64</span><strong class="fg-status" data-tone="ok">Most used</strong></output>
   </section>`,
 };
 
 function mountTicket(ticket, signal) {
-  const os = ticket.querySelector('[name=os]');
-  const arch = ticket.querySelector('[name=arch]');
+  const picked = name => ticket.querySelector(`[name=${name}]:checked`);
+  const index = input => [...ticket.querySelectorAll(`[name=${input.name}]`)].indexOf(input);
   const route = ticket.querySelector('.ct-route');
   const verdict = ticket.querySelector('strong');
   function inspect() {
-    frame(ticket, (os.selectedIndex * 2 + arch.selectedIndex) / 5);
-    const cpu = os.value !== 'macos' ? '' : arch.value === 'arm64' ? ' (Apple Silicon)' : ' (Intel)';
-    route.textContent = `${os.selectedOptions[0].text} / ${arch.value}${cpu}`;
+    const os = picked('os'), arch = picked('arch');
+    frame(ticket, (index(os) * 2 + index(arch)) / 5);
+    const cpu = os.value !== 'macos' ? '' : arch.value === 'arm64' ? ' (Apple silicon)' : ' (Intel)';
+    route.textContent = `${os.parentElement.textContent} on ${arch.value}${cpu}`;
     const state = os.value === 'windows' ? 'no' : os.value === 'linux' && arch.value === 'x86_64' ? 'most' : 'same';
-    verdict.textContent = {no: 'Not supported', most: 'Most used', same: 'Same tests'}[state];
-    verdict.dataset.tone = state === 'no' ? 'warn' : state === 'same' ? 'ok' : 'neutral';
+    verdict.textContent = {no: 'Not supported', most: 'Most used', same: 'Passes the same tests'}[state];
+    verdict.dataset.tone = state === 'no' ? 'warn' : 'ok';
     ticket.dataset.verdict = state;
   }
   ticket.addEventListener('change', inspect, {signal});

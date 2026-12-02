@@ -18,18 +18,23 @@ import { markPath } from "../components/openingIntro";
 // whip pan, glyph tiles, a dive over the board, a turn of the paper, a
 // parallax rise, a dealt card. Values scale the board tokens; each kind is a
 // pure function of the move's progress, so it plays backwards exactly.
+// `drift` is the momentum every kind shares (see dress): whip and rise move
+// their layers along the move themselves, mosaic keeps its words still.
 const MOVES = {
-  rest:     { pull: 0, tilt: 0, lift: 0, spin: 0, skew: 0, overhead: 0 },
-  lift:     { pull: 1, tilt: 1, lift: 1, spin: 0, skew: 0, overhead: 0 },
-  flip:     { pull: .45, tilt: .3, lift: .2, spin: 0, skew: 0, overhead: 0 },
-  whip:     { pull: .12, tilt: .5, lift: 0, spin: 0, skew: 1, overhead: 0 },
-  mosaic:   { pull: .22, tilt: 0, lift: 0, spin: 0, skew: 0, overhead: 0 },
-  dive:     { pull: 1.4, tilt: .4, lift: 1.4, spin: 0, skew: 0, overhead: 2 },
-  spin:     { pull: .75, tilt: 0, lift: .7, spin: 1, skew: 0, overhead: 0 },
-  rise:     { pull: 0, tilt: 0, lift: 0, spin: 0, skew: 0, overhead: 0 },
-  deal:     { pull: .3, tilt: .3, lift: 0, spin: 0, skew: 0, overhead: 0 },
-  overview: { pull: 1, tilt: 1, lift: 1, spin: 0, skew: 0, overhead: 0 },
+  rest:     { pull: 0, tilt: 0, lift: 0, spin: 0, skew: 0, overhead: 0, drift: 0 },
+  lift:     { pull: 1, tilt: 1, lift: 1, spin: 0, skew: 0, overhead: 0, drift: 1 },
+  flip:     { pull: .45, tilt: .3, lift: .2, spin: 0, skew: 0, overhead: 0, drift: 1 },
+  whip:     { pull: .12, tilt: .5, lift: 0, spin: 0, skew: 1, overhead: 0, drift: 0 },
+  mosaic:   { pull: .22, tilt: 0, lift: 0, spin: 0, skew: 0, overhead: 0, drift: 0 },
+  dive:     { pull: 1.4, tilt: .4, lift: 1.4, spin: 0, skew: 0, overhead: 2, drift: 1 },
+  spin:     { pull: .75, tilt: 0, lift: .7, spin: 1, skew: 0, overhead: 0, drift: 1 },
+  rise:     { pull: 0, tilt: 0, lift: 0, spin: 0, skew: 0, overhead: 0, drift: 0 },
+  deal:     { pull: .3, tilt: .3, lift: 0, spin: 0, skew: 0, overhead: 0, drift: 1 },
+  overview: { pull: 1, tilt: 1, lift: 1, spin: 0, skew: 0, overhead: 0, drift: 1 },
 };
+// How far each layer trails along a move, in sheet widths or heights: the
+// title leads, the instrument follows, the art lags behind the sheet.
+const DRIFT = { head: .1, states: .06, bg: -.025 };
 const clamp01 = n => Math.min(1, Math.max(0, n));
 
 const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
@@ -38,13 +43,18 @@ const round2 = n => Math.round(n * 100) / 100;
 /**
  * @param {{
  *   page: HTMLElement, stage: HTMLElement, world: HTMLElement, paper: HTMLElement, track: HTMLElement,
- *   spreads: { el: HTMLElement, at?: [number, number], dwell: number, overview?: boolean,
- *              ground: "dark" | "rose", layers?: Record<string, HTMLElement | null> }[],
+ *   spreads: { el: HTMLElement, dwell: number, overview?: boolean, move?: string,
+ *              ground: "dark" | "rose" | "paper", layers?: Record<string, HTMLElement | null> }[],
+ *   paths: { at: [number, number][], moves: string[] }[],
+ *   roundC: number,
  *   onDwell: (index: number, fraction: number) => void,
  *   reduce: MediaQueryList,
- * }} options
+ * }} options `paths` lays the sheets (every spread but the overview, in
+ *   order) and names each arrival's move; the board takes the path whose
+ *   whole shape, at this screen's sheet size, comes closest to `roundC`
+ *   (width over height).
  */
-export function mountBoard({ page, stage, world, paper, track, spreads, onDwell, reduce }) {
+export function mountBoard({ page, stage, world, paper, track, spreads, paths, roundC, onDwell, reduce }) {
   const abort = new AbortController();
   const { signal } = abort;
   // Sheet art waits for the page's own load, so the opening art has the line to itself.
@@ -53,7 +63,7 @@ export function mountBoard({ page, stage, world, paper, track, spreads, onDwell,
   const sheets = spreads.filter(s => !s.overview);
   const last = spreads.length - 1;
   let W = 0, H = 0, Hs = 1, pos = [], segments = [], total = 0, overview = null;
-  let tune = {}, paperFloor = .5, ground = "", reveal = -1;
+  let tune = {}, paperFloor = .5, ground = "", reveal = -1, boardNight = -1;
   let current = 0, target = 0, stamp = 0, frame = 0, lastKey = "", restingOn = "";
   const probe = document.createElement("i");
   probe.style.cssText = "position:absolute;top:0;left:0;width:1px;height:100svh;visibility:hidden;pointer-events:none";
@@ -103,8 +113,17 @@ export function mountBoard({ page, stage, world, paper, track, spreads, onDwell,
   function dress(s, role, kind, u, e, bump, dx, dy, back) {
     const el = s.el, L = s.layers ?? {};
     let sheet = "", origin = "", clip = "", layer = { head: "", states: "", bg: "" }, fade = "";
-    const lift = MOVES[kind]?.lift ?? 0;
-    if (role && lift) for (const [name, depth] of Object.entries(tune.lift)) layer[name] = `translate3d(0, 0, ${round2(depth * lift * bump)}px)`;
+    const lift = MOVES[kind]?.lift ?? 0, drift = MOVES[kind]?.drift ?? 0;
+    // Momentum: the leaving sheet's layers run ahead out of view and the
+    // arriving sheet's come in from the same side, each at its own speed, so
+    // the two sheets read as one motion whatever the kind of move.
+    if (role && (lift || drift)) {
+      const away = role === "from" ? e : e - 1;
+      for (const [name, depth] of Object.entries(tune.lift)) {
+        const k = DRIFT[name] * drift * away;
+        layer[name] = `translate3d(${round2(-dx * W * k)}px, ${round2(-dy * H * k)}px, ${round2(depth * lift * bump)}px)`;
+      }
+    }
     if (kind === "flip" && role === "to") {
       // The next page lies hinged on its lower edge and is laid down flat.
       const t = ease(clamp01(u * 1.2 - .1));
@@ -148,6 +167,12 @@ export function mountBoard({ page, stage, world, paper, track, spreads, onDwell,
     paintPaper();
     W = stage.clientWidth; H = stage.clientHeight; Hs = probe.offsetHeight || H;
     const gap = Math.round(Math.min(W, H) * tune.gap);
+    // The same letter keeps its round shape whether the sheets are landscape
+    // or a phone's portrait: take the path closest to roundC at this size.
+    const span = (at, i) => (Math.max(...at.map(p => p[i])) - Math.min(...at.map(p => p[i])) + 1);
+    const offRound = p => Math.abs(Math.log((span(p.at, 0) * (W + gap) - gap) / (span(p.at, 1) * (H + gap) - gap) / roundC));
+    const path = paths.reduce((best, p) => offRound(p) < offRound(best) ? p : best);
+    sheets.forEach((s, k) => { s.at = path.at[k]; if (k) s.move = path.moves[k - 1]; });
     pos = spreads.map(s => s.at ? [Math.round(s.at[0] * (W + gap)), Math.round(s.at[1] * (H + gap))] : null);
     sheets.forEach(s => {
       const [x, y] = pos[spreads.indexOf(s)];
@@ -252,13 +277,19 @@ export function mountBoard({ page, stage, world, paper, track, spreads, onDwell,
       const travelling = kind !== "rest";
       stage.toggleAttribute("data-travelling", travelling);
       stage.dataset.move = kind;
-      // The bar reads on the paper while the board shows, on the sheet at rest.
+      // Between chapters the board is at night, so no move flashes paper
+      // between two dark sheets; it turns to paper only on the way out to the
+      // closing overview (board.css reads --board-night).
+      const night = a === last ? 0 : b === last ? round2(1 - clamp01((e - .4) / .45)) : 1;
+      if (night !== boardNight) { boardNight = night; stage.style.setProperty("--board-night", String(night)); }
+      // The bar reads on the board while it shows, on the sheet at rest.
       const showsBoard = (travelling && dip > .08) || (spreads[u < .5 ? a : b].overview);
-      const g = showsBoard ? "paper" : spreads[u < .5 ? a : b].ground;
+      const g = showsBoard ? (night > .5 ? "dark" : "paper") : spreads[u < .5 ? a : b].ground;
       if (g !== ground) { ground = g; page.dataset.ground = g; }
-      // The closing invitation arrives with the overview.
+      // The closing invitation arrives with the overview, once the sheets
+      // have nearly settled into it: never over sheets still in flight.
       const closing = spreads[last].el;
-      const shown = round2(a === last ? 1 : b === last ? Math.max(0, (e - .55) / .45) : 0);
+      const shown = round2(a === last ? 1 : b === last ? Math.max(0, (e - .8) / .2) : 0);
       if (shown !== reveal) {
         reveal = shown;
         closing.style.opacity = String(shown);

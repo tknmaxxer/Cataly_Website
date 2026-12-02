@@ -36,8 +36,14 @@ export const InstallFit: Story = {
   args: { id: 'get-started', beat: 1 },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.selectOptions(canvas.getByRole('combobox', { name: 'System' }), 'windows');
-    await expect(canvas.getByRole('status')).toHaveTextContent('Not supported');
+    const status = canvas.getByRole('status');
+    await expect(status).toHaveTextContent('Linux on x86_64');
+    await userEvent.click(canvas.getByRole('radio', { name: 'macOS' }));
+    await userEvent.click(canvas.getByRole('radio', { name: 'arm64' }));
+    await expect(status).toHaveTextContent('macOS on arm64 (Apple silicon)');
+    await expect(status).toHaveTextContent('Passes the same tests');
+    await userEvent.click(canvas.getByRole('radio', { name: 'Windows' }));
+    await expect(status).toHaveTextContent('Not supported');
   },
 };
 
