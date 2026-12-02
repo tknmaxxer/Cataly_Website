@@ -16,6 +16,13 @@ import * as objects from "./instruments/objects.js";
 import * as operations from "./instruments/operations.js";
 import { controlArt } from "./instruments/control.js";
 
+// The documentation pages the sheets point to for the full answer.
+export const docs = {
+  quickstart: "/docs/quickstart/",
+  lanes: "/docs/lanes/",
+  korean: "/ko/",
+};
+
 /**
  * @typedef {{ h: string, p: string, art: string }} Beat
  * @typedef {{ id: string, title: string, art: string, theme: string, col: "left" | "right",
@@ -69,7 +76,7 @@ export const chapters = [
     states: [
       {
         h: "A lane is a session with a job",
-        p: "The lead answers small requests itself. For a bigger job it opens a lane: another OMP session in its own worktree, with a brief, done checks and its own thread.",
+        p: `The lead answers small requests itself. For a bigger job it opens a lane: another OMP session in its own worktree, with a brief, done checks and its own thread. <a href="${docs.lanes}">How lanes work</a>`,
         art: objects.art.lanes,
       },
     ],
@@ -79,7 +86,7 @@ export const chapters = [
     states: [
       {
         h: "A lane saying it is done is not proof",
-        p: "Done checks are agreed when the lane opens. Cataly runs them and reports what passed and what remains unverified.",
+        p: `Done checks are agreed when the lane opens. Cataly runs them and reports what passed and what remains unverified. <a href="${docs.lanes}#done-checks">How Cataly checks a lane is done</a>`,
         art: objects.art.proof,
       },
     ],
@@ -118,6 +125,6 @@ export const chapters = [
 
 export const install = {
   command: "npm install --global cataly",
-  guide: "https://github.com/vntrevx/Cataly#get-started",
+  guide: docs.quickstart,
   source: "https://github.com/vntrevx/Cataly",
 };

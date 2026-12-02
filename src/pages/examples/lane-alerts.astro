@@ -1,0 +1,174 @@
+---
+import DocLayout from "../../layouts/DocLayout.astro";
+
+const repository = "https://github.com/vntrevx/Cataly";
+const pr = `${repository}/pull/448`;
+const laneRecord = `${pr}#issuecomment-7340649790`;
+const reviewFirst = `${pr}#issuecomment-7311567806`;
+const reviewFollowUp = `${pr}#issuecomment-7311981199`;
+const prCommits = `${pr}/commits`;
+const prFiles = `${pr}/files`;
+const mergeCommit = `${repository}/commit/5b02e463332aadb78278feaf197f513e17689952`;
+const ciRun = `${repository}/actions/runs/46638024294`;
+const release = `${repository}/releases/tag/v0.2.10`;
+const sinceRelease = `${repository}/compare/v0.2.10...5b02e463332aadb78278feaf197f513e17689952`;
+const releases = `${repository}/releases`;
+const ciJobs = `${repository}/blob/main/CONTRIBUTING.md`;
+---
+
+<DocLayout
+  title="Example: a Cataly lane fixes Cataly's own lane alerts (PR #448)"
+  description="A real Cataly lane, lane-alerts, on the maintainer's hub: the brief, the constraints, what it changed, its done check, the two times Cataly rejected its done claim, and the merged PR with CI."
+  lang="en"
+>
+  <h1>Example: the lane that fixed Cataly's lane alerts</h1>
+  <p>
+    This is one real piece of work done through Cataly: the lane <code>lane-alerts</code> on the maintainer's own
+    Cataly hub, which produced <a href={pr}>vntrevx/Cataly pull request #448</a>. The lane record was published on
+    that pull request by the maintainer (<a href={laneRecord}>lane record comment</a>). Every statement below links to
+    its public source.
+  </p>
+
+  <h2 id="goal">Goal</h2>
+  <p>
+    The maintainer asked, in Discord, to fix the lane alerts so other users can use them comfortably, and to open a
+    pull request without merging it (<a href={laneRecord}>lane record</a>). The lead opened the lane
+    <code>lane-alerts</code>, "Cataly: lane alerts in the lane's room, owner's language, no false stalls", which
+    worked in its own git worktree with the model <code>anthropic/claude-opus-5-5</code>
+    (<a href={laneRecord}>lane record</a>).
+  </p>
+  <p>
+    The problem, as stated in the <a href={pr}>pull request description</a>: a lane got an English stall alert in
+    the home channel after 40 minutes while it was actively editing about 30 files; <code>lane-alerts</code> itself
+    then got a false "stuck" alert the same way; and the alert text exposed internals (an ISO time, a reminder
+    counter, a raw session id, a report cut mid-word, advice meant for the lead).
+  </p>
+
+  <h2 id="constraints">Constraints that must not change</h2>
+  <p>From the lane's brief (<a href={laneRecord}>lane record</a>) and the <a href={pr}>pull request description</a>:</p>
+  <ul>
+    <li>A truly idle lane must still get a stall alert.</li>
+    <li>The owner's language uses the existing mechanism (the <code>notice</code>-field pattern of the lead's alerts), not a new one.</li>
+    <li>The home room stays the fallback when a lane has no thread or room, or when the post fails or is uncertain.</li>
+    <li><code>[lanes] owner_alerts</code> keeps its meaning, including the guarantee that a held lane is heard with no lead running.</li>
+    <li>The lead still hears every alert, now with the facts in a <code>Detail:</code> field.</li>
+    <li>No merge: the brief said to open a pull request and not merge it.</li>
+  </ul>
+
+  <h2 id="what-the-lane-did">What the lane did</h2>
+  <p>
+    Summarised from the <a href={pr}>pull request description</a>, the <a href={prCommits}>two commits</a> and the
+    <a href={prFiles}>29 changed files</a>:
+  </p>
+  <ol>
+    <li>
+      <strong>Where alerts go</strong> (new <code>src/lanes/alerts.rs</code>): an owner-facing lane alert is posted in
+      the lane's thread, else the Discord room the lane started from, and in the home room only when there is
+      neither or the post fails or is uncertain.
+    </li>
+    <li>
+      <strong>Words</strong>: one or two plain sentences in the owner's configured language (<code>[hub] language</code>);
+      times, counters, the session id and reasons move to the event's <code>detail</code> field for the lead.
+    </li>
+    <li>
+      <strong>No false stall or stuck</strong> (<code>src/lanes/oversight.rs</code>, <code>git.rs</code>,
+      <code>record.rs</code>): oversight keeps a fingerprint of the lane's work (git HEAD plus changed paths with size
+      and modification time) and a change starts a new progress round. The sample now runs
+      <code>git --no-optional-locks status</code>, because the old sample could take <code>index.lock</code> and break the
+      lane's own <code>git commit</code>. The lane record keeps only a SHA-256 of the sample.
+    </li>
+    <li>
+      <strong>Lead questions and dialogs</strong> (new <code>src/relay/discord/rooms.rs</code>): a question about a lane
+      goes to that lane's room or thread.
+    </li>
+    <li>
+      <strong>Tests</strong>: new unit tests in <code>lanes::alerts</code> and <code>lanes::oversight</code>, and new
+      integration tests in <code>tests/lanes.rs</code> and <code>tests/discord_relay.rs</code>; existing tests that pinned
+      the English text were updated.
+    </li>
+  </ol>
+
+  <h2 id="done-checks">Done checks, and two rejected "done" claims</h2>
+  <p>
+    The lane's done check was a command that must print a pull request number
+    (<a href={laneRecord}>lane record</a>):
+  </p>
+  <pre><code>gh pr list --repo vntrevx/Cataly --head fix/lane-alert-routing --state open --json number --jq '.[0].number'</code></pre>
+  <p>
+    The lane said it was done three times. Cataly did not take its word: the close checks and the lead rejected the
+    first two claims (<a href={laneRecord}>lane history</a>, times in UTC on 2026-12-01):
+  </p>
+  <table>
+    <thead>
+      <tr><th scope="col">Time</th><th scope="col">State</th><th scope="col">Note</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>08:52:01</td><td>starting</td><td>opened</td></tr>
+      <tr><td>08:52:07</td><td>running</td><td>started</td></tr>
+      <tr><td>10:17:54</td><td>claimed</td><td>the lane said it was done</td></tr>
+      <tr><td>10:22:55</td><td>rejected</td><td>close checks: uncommitted tracked changes in the worktree</td></tr>
+      <tr><td>10:50:15</td><td>claimed</td><td>the lane said it was done again</td></tr>
+      <tr><td>10:50:41</td><td>rejected</td><td>the lead: the maintainer asked to merge #448, so the lane stays open until CI on head <code>c44cc4d8</code> is green and the PR is merged</td></tr>
+      <tr><td>14:48:25</td><td>claimed</td><td>the lane said it was done</td></tr>
+      <tr><td>14:53:25</td><td>rejected</td><td>close checks: the open-PR check no longer matches</td></tr>
+      <tr><td>14:53:44</td><td>closing</td><td>#448 merged as <code>5b02e463</code> at 14:47 on the maintainer's word; the open-PR check fails only because the PR is merged</td></tr>
+      <tr><td>14:53:45</td><td>closed</td><td>completed</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="checks-run">Checks run on the change</h3>
+  <ul>
+    <li>
+      Reported in the <a href={pr}>pull request description</a>: <code>cargo fmt --check</code>,
+      <code>cargo clippy --all-targets</code> (clean), <code>cargo doc</code> (clean), <code>cargo test --lib</code>
+      (603 ok), <code>--test lanes</code> (71 ok), <code>discord_relay</code> (92 ok), <code>workers</code> (23 ok),
+      <code>lead</code> (37 ok), <code>contract</code>, <code>contract_lanes</code>. The four new integration tests were
+      also run against the main branch with the new test files: all four failed there and pass on the branch.
+    </li>
+    <li>
+      Independent review on head <code>a63fbefd</code>, a rebase with the same patch as <code>c44cc4d8</code>
+      (<a href={reviewFirst}>review</a>, <a href={reviewFollowUp}>follow-up</a>): <code>cargo fmt --check</code> and
+      <code>cargo clippy --lib -D warnings</code> clean; <code>lanes</code> 71/71 (one timing test failed during a
+      16-minute clock jump on the reviewer's machine and passed when run alone); <code>discord_relay</code> 93/93;
+      <code>workers</code> 23/23.
+    </li>
+    <li>
+      CI on head <code>a63fbefd</code> (<a href={ciRun}>workflow run 46638024294</a>): <code>targets</code>,
+      <code>cargo deny</code>, <code>build</code> on linux-x64, linux-arm64, darwin-arm64 and darwin-x64, and the
+      contract tests against the minimum and the latest stock OMP on all four targets all succeeded;
+      <code>release smoke</code> was skipped, as it runs only on pushes to <code>main</code> and dispatches
+      (<a href={ciJobs}>CI jobs in CONTRIBUTING.md</a>).
+    </li>
+  </ul>
+
+  <h2 id="result">Result</h2>
+  <ul>
+    <li>Pull request: <a href={pr}>#448, "fix(lanes): lane alerts in the lane's room and the owner's words; work counts as progress"</a>, from branch <code>fix/lane-alert-routing</code>.</li>
+    <li>Merged on 2026-12-01 at 14:47:59 UTC by the maintainer as <a href={mergeCommit}>commit 5b02e463</a>.</li>
+    <li>CI: <a href={ciRun}>workflow run 46638024294</a>, conclusion success.</li>
+    <li>The lane closed as completed at 14:53:45 UTC (<a href={laneRecord}>lane record</a>).</li>
+  </ul>
+  <h3 id="version">Product version at the time</h3>
+  <p>
+    The newest release when the lane ran was <a href={release}>v0.2.10</a>, published on 2026-12-01 at 00:31 UTC,
+    before the merge. The merge commit is <a href={sinceRelease}>7 commits ahead of v0.2.10</a> on
+    <code>main</code>, and no later release tag exists yet (<a href={releases}>releases</a>), so this change is not in
+    a published release. The lane record does not state which Cataly version the maintainer's hub was running.
+  </p>
+
+  <h2 id="not-verified">What was not verified</h2>
+  <ul>
+    <li>The author's local runs were on Linux only; macOS was left to CI (<a href={pr}>pull request description</a>). CI's darwin jobs passed (<a href={ciRun}>run 46638024294</a>).</li>
+    <li>The reviewer did not run the Rust lib tests (out of memory on that machine), the <code>contract_*</code> tests that need a stock OMP binary, or anything against a live Discord (<a href={reviewFirst}>review</a>).</li>
+    <li>
+      A known trade-off from the review: because work counts as progress, a lane whose files keep changing never gets a
+      stall alert, even if it is looping on the same file; an idle lane still does (<a href={reviewFirst}>review</a>).
+    </li>
+    <li>
+      The pull request description also reports binary size, idle CPU and git sample cost on Linux x64. They are not
+      repeated here because they do not state how many times each was measured; see the
+      <a href={pr}>pull request description</a> for the figures and their conditions. In the idle-CPU measurement the
+      lanes' folder was not a git checkout, so it does not include the cost of the new git sample.
+    </li>
+  </ul>
+</DocLayout>

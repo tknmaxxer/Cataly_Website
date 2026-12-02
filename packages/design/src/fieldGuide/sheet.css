@@ -80,6 +80,9 @@
   line-height: var(--type-subhead-height); letter-spacing: var(--type-subhead-tracking);
 }
 .fg-cap p { color: var(--scene-muted); text-wrap: pretty; }
+/* A caption may end with a link to the page that answers it in full. */
+.fg-cap a { color: var(--scene-fg); font-weight: var(--type-small-weight); text-decoration: underline; text-decoration-color: var(--scene-line); text-underline-offset: .3em; }
+.fg-cap a:hover { text-decoration-color: currentColor; }
 
 /* Beat marks: how many beats this sheet has and which one is live. */
 .fg-ticks { display: flex; gap: var(--space-sm); }

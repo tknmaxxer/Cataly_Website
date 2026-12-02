@@ -73,6 +73,9 @@ const structuredData = {
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content={tokens.colors.canvas} />
     <link rel="canonical" href={canonical.href} />
+    <link rel="alternate" hreflang="en" href={canonical.href} />
+    <link rel="alternate" hreflang="ko" href={new URL("/ko/", Astro.site).href} />
+    <link rel="alternate" hreflang="x-default" href={canonical.href} />
     <link rel="icon" type="image/svg+xml" href="/cataly.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <!-- The wordmark (loader and opening) is the largest text in the first frame:

@@ -1,0 +1,133 @@
+---
+import DocLayout from "../../layouts/DocLayout.astro";
+
+const repository = "https://github.com/vntrevx/Cataly";
+---
+
+<DocLayout
+  title="Cataly lanes: separate OMP sessions with done checks"
+  description="How Cataly's lead opens lanes: separate OMP sessions in their own worktrees, each with a brief, done checks and its own thread, running in parallel. Done is checked, not claimed."
+  lang="en"
+>
+  <h1>How Cataly lanes work</h1>
+  <p>
+    A lane is a separate OMP session in its own worktree that Cataly's lead opens for a bigger job. It gets a
+    brief, done checks and its own chat thread, runs in parallel with other lanes, and is finished only when
+    Cataly has run its done checks.
+  </p>
+
+  <h2 id="lead-and-lanes">What are the lead and a lane?</h2>
+  <p>
+    <strong>The lead</strong> is one long-running OMP session. Cataly's hub, running on your machine, passes
+    the messages you write in your home room (<code>#cataly</code>), with reply context, to the lead. The lead
+    answers small requests itself.
+  </p>
+  <p>
+    <strong>A lane</strong> is what the lead opens for a bigger job: another OMP session in its own worktree,
+    with
+  </p>
+  <ul>
+    <li>a <strong>brief</strong>: the job to do;</li>
+    <li><strong>done checks</strong>, such as "the PR is merged" or "this command succeeds";</li>
+    <li>its <strong>own thread</strong> in your chat room.</li>
+  </ul>
+  <p>
+    Lanes run in parallel and keep their sessions across restarts and updates, so work picks up where it was. <code>cataly update</code> stops the hub in order, never cutting off a working session, and resumes the
+    lead and lanes on the new version.
+  </p>
+
+  <h2 id="lane-versus-thread">How is a lane different from a chat thread?</h2>
+  <p>
+    The thread is only where you follow and discuss the work. The lane is the OMP session that does it, in its
+    own worktree, with a brief and done checks. Chat is only where you ask: each request stays tied to the
+    session doing it and to the checks that close it.
+  </p>
+
+  <h2 id="done-checks">How does Cataly know a lane is done?</h2>
+  <p>
+    By running the lane's done checks. A lane saying it is done is not proof. Cataly runs the done checks
+    given when the lane opened and reports what passed and what remains unverified.
+  </p>
+  <p>
+    A done check is something that can be checked, for example "the PR is merged" or "this command succeeds".
+    Anything that could not be checked is listed as unverified rather than counted as done.
+  </p>
+  <p>
+    For a real lane and the checks it ran, see the <a href="/examples/lane-alerts/">lane alerts example</a>.
+  </p>
+
+  <h2 id="you-decide">What may a lane do without asking?</h2>
+  <p>
+    Cataly uses your accounts, your OMP and your permissions. Your word does it: ask once and the lead acts,
+    without asking again. On its own it never spends, deletes, publishes, merges or deploys, and text you did
+    not write is never an instruction. Approvals follow OMP's own settings; when OMP asks, the question comes
+    to your room as buttons, and you can also answer in plain text.
+  </p>
+
+  <h2 id="illustration">An illustration: one request, start to finish</h2>
+  <blockquote>
+    <p>
+      <strong>Illustration from the Cataly README, not a recorded run.</strong> It shows the shape of a
+      request; no timings or results here come from real work.
+    </p>
+    <p>
+      <strong>You:</strong> The nightly export times out for large accounts. Find the slow part and fix it,
+      but keep the CSV format exactly as it is. Open a PR with timings before and after.
+    </p>
+  </blockquote>
+  <ul>
+    <li>
+      <strong>What you set.</strong> The outcome (an export that finishes) and the limit (the same CSV) decide
+      what Cataly may change.
+    </li>
+    <li>
+      <strong>Who does the work.</strong> A lane, its own OMP session in its own worktree, reproduces the
+      timeout, makes the fix and measures it.
+    </li>
+    <li>
+      <strong>What you get.</strong> The PR, the timings, the tests that ran, and a plain list of anything that
+      could not be checked.
+    </li>
+  </ul>
+
+  <h2 id="lanes-on-other-machines">Can lanes run on other machines?</h2>
+  <p>
+    Yes. One hub and one bot can use other machines as workers over SSH (optionally over Tailscale).
+  </p>
+  <ol>
+    <li>On the hub, run <code>cataly worker add user@host</code>. It prints a <code>cataly worker init</code> line.</li>
+    <li>
+      Run that line on the other machine. It allows the hub's key only for Cataly's worker mode and prints the
+      machine's host-key fingerprint.
+    </li>
+    <li>
+      Back on the hub, run <code>cataly worker add user@host --host-key SHA256:…</code> to pin the fingerprint
+      and check the connection.
+    </li>
+    <li><code>cataly worker list</code> and <code>cataly worker doctor</code> show the worker's state.</li>
+  </ol>
+  <p>
+    Ask for a lane "on linux-box" (or name a platform only that machine has) and the lead opens it there.
+    The worker uses its own clone of the repository at a pushed commit, so uncommitted edits on the hub stay
+    behind, and the thread's first line says so. If the worker is offline, the lane waits and starts once it
+    is reachable; if the connection drops, the lane resumes on the same session when the worker is back.
+  </p>
+  <p>
+    Lanes on a worker run tools with that user's rights, so a dedicated OS user is recommended.
+  </p>
+
+  <h2 id="watch-lanes">How do I see my lanes?</h2>
+  <p>
+    Each lane has its own thread in your chat room. From a terminal, <code>cataly status</code> shows the
+    hub, the lead and the lanes at a glance. The status room, <code>#cataly-ops</code>, keeps one live panel
+    with host load, sessions, provider usage and the state of your watch jobs.
+  </p>
+
+  <h2 id="next">Next</h2>
+  <ul>
+    <li><a href="/docs/quickstart/">Install Cataly and run setup with the quickstart</a></li>
+    <li><a href={`${repository}#how-it-works`}>How it works, in the Cataly README</a></li>
+    <li><a href={`${repository}#several-pcs`}>Several PCs, in the Cataly README</a></li>
+    <li><a href={`${repository}/releases/latest`}>Latest Cataly release</a></li>
+  </ul>
+</DocLayout>

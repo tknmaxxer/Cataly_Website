@@ -42,6 +42,12 @@ jobs:
           ASTRO_TELEMETRY_DISABLED: '1'
         run: bun run build
 
+      # Diffed against the live site before it is replaced; a failure here skips the notification, not the deploy.
+      - name: Plan IndexNow notifications
+        id: indexnow-plan
+        continue-on-error: true
+        run: bun scripts/indexnow.ts plan > indexnow-urls.txt
+
       - name: Publish to Cloudflare Pages
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CATALY_PAGES_ACCOUNT_ID }}
@@ -53,3 +59,8 @@ jobs:
           --branch=main
           --commit-hash="$GITHUB_SHA"
           --commit-dirty=false
+
+      # Logs and exits 0 when IndexNow is unreachable or refuses, so it never fails a finished deploy.
+      - name: Notify IndexNow of changed URLs
+        if: steps.indexnow-plan.outcome == 'success'
+        run: bun scripts/indexnow.ts submit indexnow-urls.txt

@@ -2,7 +2,7 @@
 // board. The opening and the eight chapters are sheets on the board; the last
 // stop shows the whole board beside one invitation to install.
 import { openingHtml, defineOpening } from "./opening.ts";
-import { chapters, install } from "./content.js";
+import { chapters, install, docs } from "./content.js";
 import { sheetHtml, beats, mountInstruments, fitSheets } from "./sheet.js";
 import { mountBoard } from "./board.js";
 
@@ -37,7 +37,7 @@ const closingHtml = `<section class="fg-closing" id="start" aria-labelledby="sta
   <h2 id="start-title">Give Cataly its first goal.</h2>
   <p class="fg-closing-lede">Install it on the machine where your code lives, run <code>cataly setup</code>, then write a goal in #cataly.</p>
   <div class="fg-closing-command"><code>${esc(install.command)}</code><button class="st-copy" type="button" data-copy="${esc(install.command)}" aria-label="Copy command: npm">Copy</button></div>
-  <ul class="fg-links"><li><a href="#get-started">Other ways to install</a></li><li><a href="${install.source}">Source on GitHub</a></li></ul>
+  <ul class="fg-links"><li><a href="${install.guide}">Read the quickstart guide</a></li><li><a href="${install.source}">Source on GitHub</a></li><li><a href="${docs.korean}" hreflang="ko" lang="ko">한국어</a></li></ul>
   <p class="fg-closing-legal">Open source under the GNU AGPL 3.0. Cataly runs on oh-my-pi (OMP), installed separately.</p>
 </section>`;
 

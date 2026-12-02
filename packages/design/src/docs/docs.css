@@ -1,0 +1,121 @@
+/* Documentation pages: long-form reading on the board's paper. The ground is
+   `paper`, text `paperInk`, secondary text `paperQuiet`; serif titles over
+   DM Sans body, JetBrains Mono only for what a reader copies. Values come
+   only from generated tokens (DESIGN.md). */
+@import "../../generated/tokens.css";
+@import "../assets/fonts.css";
+
+.doc-site {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-paper-ink);
+  font-family: var(--type-body-family); font-size: var(--type-body-size); font-weight: var(--type-body-weight);
+  line-height: var(--type-body-height);
+  -webkit-text-size-adjust: 100%;
+}
+.doc-site *, .doc-site *::before, .doc-site *::after { box-sizing: border-box; }
+.doc-site :lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+.doc-site a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-paper-mark); text-decoration-thickness: var(--component-focus-width); text-underline-offset: .25em; }
+.doc-site a:hover { text-decoration-color: var(--color-ruby-deep); }
+.doc-site :focus-visible { outline: var(--component-focus-width) solid var(--color-ruby-deep); outline-offset: var(--component-focus-offset); border-radius: var(--radius-slip); }
+
+/* Skip link: off screen until it takes focus. */
+.doc-skip { position: absolute; left: var(--space-md); top: var(--space-md); z-index: 2; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-control); background: var(--color-paper-ink); color: var(--color-paper); translate: 0 -200%; }
+.doc-site .doc-skip { color: var(--color-paper); text-decoration: none; }
+.doc-skip:focus { translate: none; }
+
+/* ------------------------------------------------------------ bar */
+.doc-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-xl); row-gap: var(--space-xs);
+  padding: var(--space-md) var(--space-edge);
+  border-bottom: var(--component-line) solid var(--color-paper-mark);
+}
+.doc-site .doc-brand {
+  display: inline-flex; align-items: center; min-height: var(--component-target);
+  font-family: var(--type-title-family); font-size: var(--type-subhead-size); font-weight: var(--type-title-weight);
+  letter-spacing: var(--type-title-tracking); text-decoration: none;
+}
+.doc-bar ul { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.doc-site .doc-bar ul a {
+  display: inline-flex; align-items: center; min-height: var(--component-target);
+  font-size: var(--type-small-size); font-weight: var(--type-small-weight); line-height: var(--type-small-height);
+  text-decoration-color: transparent;
+}
+.doc-site .doc-bar ul a:hover { text-decoration-color: var(--color-paper-mark); }
+.doc-site .doc-bar ul a[aria-current="page"] { text-decoration-color: var(--color-ruby-deep); }
+
+/* ------------------------------------------------------------ reading column */
+/* Prose keeps to `measure`; code and tables may take a little more. */
+.doc {
+  width: 100%; max-width: calc(var(--component-measure) + 2 * var(--space-huge) + 2 * var(--space-edge));
+  margin: 0 auto; padding: var(--space-xxl) var(--space-edge) var(--space-vast);
+}
+.doc > :is(h1, h2, h3, p, ul, ol, blockquote, aside, dl) { max-width: var(--component-measure); }
+.doc :is(h1, h2, h3) { text-wrap: balance; }
+.doc :is(p, li, dd) { text-wrap: pretty; }
+.doc :is(h2, h3)[id] { scroll-margin-top: var(--space-xl); }
+
+.doc h1 {
+  margin: var(--space-xl) 0 var(--space-lg);
+  font-family: var(--type-title-family); font-size: var(--type-title-size); font-weight: var(--type-title-weight);
+  line-height: var(--type-title-height); letter-spacing: var(--type-title-tracking);
+}
+/* The paragraph under the title answers the page in one breath. */
+.doc h1 + p {
+  margin: 0 0 var(--space-xxl);
+  font-size: var(--type-subhead-size); line-height: var(--type-subhead-height); letter-spacing: var(--type-subhead-tracking);
+  color: var(--color-paper-quiet);
+}
+.doc h2 {
+  margin: var(--space-huge) 0 var(--space-md);
+  font-family: var(--type-lead-family); font-size: var(--type-lead-size); font-weight: var(--type-lead-weight);
+  line-height: var(--type-lead-height); letter-spacing: var(--type-lead-tracking);
+}
+.doc h3 {
+  margin: var(--space-xl) 0 var(--space-sm);
+  font-family: var(--type-subhead-family); font-size: var(--type-subhead-size); font-weight: var(--type-subhead-weight);
+  line-height: var(--type-subhead-height); letter-spacing: var(--type-subhead-tracking);
+}
+.doc p { margin: 0 0 var(--space-md); }
+.doc :is(ul, ol) { margin: 0 0 var(--space-md); padding-left: var(--space-lg); }
+.doc li + li { margin-top: var(--space-sm); }
+.doc li::marker { color: var(--color-paper-quiet); }
+.doc strong { font-weight: var(--type-small-weight); }
+
+.doc code { font-family: var(--type-code-family); font-size: .92em; font-weight: var(--type-code-weight); overflow-wrap: anywhere; }
+.doc :not(pre) > code { padding: 0 var(--space-xs); border-radius: var(--radius-slip); background: color-mix(in srgb, var(--color-paper-mark) 45%, var(--color-paper)); }
+.doc pre {
+  margin: 0 0 var(--space-md); padding: var(--space-md) var(--space-lg); overflow-x: auto;
+  border-radius: var(--radius-control); background: var(--color-paper-ink); color: var(--color-paper);
+  line-height: var(--type-code-height);
+}
+.doc pre code { font-size: var(--type-code-size); overflow-wrap: normal; }
+
+.doc :is(blockquote, aside) {
+  margin: var(--space-lg) 0; padding: var(--space-md) var(--space-lg);
+  border-left: var(--component-focus-width) solid var(--color-paper-mark);
+  background: color-mix(in srgb, var(--color-paper-mark) 22%, var(--color-paper));
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+}
+.doc :is(blockquote, aside) > :last-child { margin-bottom: 0; }
+
+.doc table { width: 100%; margin: 0 0 var(--space-md); border-collapse: collapse; font-size: var(--type-small-size); line-height: var(--type-small-height); }
+.doc :is(th, td) { padding: var(--space-ms) var(--space-md) var(--space-ms) 0; border-bottom: var(--component-line) solid var(--color-paper-mark); text-align: left; vertical-align: top; }
+.doc th { font-weight: var(--type-small-weight); color: var(--color-paper-quiet); }
+.doc td:first-child { white-space: nowrap; }
+
+/* ------------------------------------------------------------ footer */
+.doc-foot {
+  padding: var(--space-xl) var(--space-edge) var(--space-xxl);
+  border-top: var(--component-line) solid var(--color-paper-mark);
+  color: var(--color-paper-quiet); font-size: var(--type-small-size); line-height: var(--type-small-height);
+}
+.doc-foot p { margin: 0 0 var(--space-sm); max-width: var(--component-measure); }
+.doc-foot ul { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.doc-foot ul a { display: inline-flex; align-items: center; min-height: var(--component-target); color: var(--color-paper-ink); }
+
+@media (max-width: 600px) {
+  .doc-bar { flex-direction: column; align-items: flex-start; }
+  .doc { padding-top: var(--space-lg); }
+  .doc td:first-child { white-space: normal; }
+}

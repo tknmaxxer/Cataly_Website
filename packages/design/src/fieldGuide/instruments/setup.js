@@ -20,7 +20,7 @@ export const art = {
     </fieldset>
     ${methods.map(([id, , label, command]) => `<div class="st-cmd fg-surface" data-method="${id}" ${id === 'npm' ? '' : 'hidden'}><code>${command}</code><button id="st-copy-${id}" class="st-copy fg-button fg-button--quiet" type="button" data-copy="${command}" aria-label="Copy command: ${label}"><span id="st-feedback-${id}">Copy</span></button></div>`).join('')}
     <ul class="st-need" aria-label="Requirements"><li>OMP 19.1.1 or newer</li><li>A Discord, Telegram or Slack bot</li><li>Node.js 18 for npm and Bun</li></ul>
-    <ul class="fg-links"><li><a href="https://github.com/vntrevx/Cataly#get-started">Read the setup guide</a></li><li><a href="https://github.com/vntrevx/Cataly/releases/latest">Latest release</a></li></ul>
+    <ul class="fg-links"><li><a href="/docs/quickstart/">Read the quickstart guide</a></li><li><a href="https://github.com/vntrevx/Cataly/releases/latest">Latest release</a></li></ul>
   </div>`,
   fit: `<section class="ct-ticket" data-instrument="fit" data-verdict="most" aria-label="System compatibility check">
     <div class="ct-pick">${choices.map(([name, label, options]) => `
