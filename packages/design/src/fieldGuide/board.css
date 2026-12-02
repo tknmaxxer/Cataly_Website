@@ -1,0 +1,151 @@
+/* The board: a fixed stage looks at a very large sheet of paper (the world).
+   The page's own height is an empty track that only gives native scroll its
+   length; board.js turns the scroll position into a camera. */
+
+/* No visible page scrollbar (owner, 2026-12-01); scrolling itself is untouched. */
+html:has(.fg-page) { scrollbar-width: none; background: var(--color-paper); }
+html:has(.fg-page)::-webkit-scrollbar { display: none; }
+html:has(.fg-page) body { margin: 0; }
+
+/* Phones show and hide their toolbars while scrolling. The stage and every
+   sheet are as tall as the large viewport, so a sheet's ground always reaches
+   the bottom and the board never relays out; what you read stays inside the
+   small viewport, above the part a toolbar may cover (--sheet-hidden). */
+.fg-page { position: relative; color: var(--color-light); --sheet-hidden: calc(100lvh - 100svh); }
+.cv-track { position: relative; width: 1px; pointer-events: none; }
+/* overflow: clip, not hidden: a hidden box can still be scrolled by focus
+   moving into another sheet, which would shift the whole board. */
+.cv-stage {
+  position: fixed; top: 0; left: 0; right: 0; height: 100lvh; overflow: hidden; overflow: clip;
+  perspective: var(--component-board-perspective); perspective-origin: 50% 50%;
+  /* --board-night (board.js): 1 between chapters, falling to 0 on the way
+     out to the closing overview. Night until the board mounts, like the
+     sheets it shows between. */
+  background: color-mix(in srgb, var(--color-shade) calc(var(--board-night, 1) * 100%), var(--color-paper));
+}
+/* The paper's marks are the loader's crescent and jewel, tinted by token;
+   at night they stay as a faint grain that shows the board moving. */
+.cv-paper {
+  position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; pointer-events: none;
+  /* board.js paints the marks in --color-paper-mark (one raster, no mask). */
+  background: 0 0 / var(--component-board-tile) repeat;
+  opacity: calc(1 - var(--board-night, 1) * .86);
+}
+.cv-world {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  transform-style: preserve-3d; transform-origin: 0 0; will-change: transform;
+}
+.cv-world > #field-guide { display: contents; }
+/* Before board.js mounts (a server-rendered first frame), the camera rests on
+   the opening: it fills the stage exactly as layout() will place it, and the
+   chapters, not yet placed, stay out of view. */
+.cv-world > .fg-opening { left: 0; top: 0; width: 100%; height: 100%; }
+.cv-world .fg-chapter:not(.cv-spread) { display: none; }
+/* <head> decided this visit skips the loader: it never paints. */
+html[data-intro="skip"] [data-cataly-intro] { display: none; }
+/* A visit that lands on a chapter (#lanes) shows only the paper until the
+   camera is there, never the opening first. */
+html[data-landing="deep"] .cv-stage:not([data-board]) .cv-world { visibility: hidden; }
+
+/* A sheet lying on the board. At rest it is the screen itself, edge to edge
+   with square corners (rounded ones would show the paper in every corner of
+   the viewport); it reads as a sheet with rounded corners once the board
+   shows, while travelling and at the closing overview. */
+.cv-spread { position: absolute; display: block; transform-style: preserve-3d; border-radius: 0; }
+.cv-stage:is([data-travelling], [data-at="start"]) .cv-spread { border-radius: var(--radius-sheet); }
+.cv-spread > :is(.fg-screen, .screen) { border-radius: inherit; }
+.cv-spread .fg-bg { border-radius: inherit; }
+.cv-spread[data-far] { visibility: hidden; }
+.cv-spread[data-thumb] :is(.fg-states, .fg-ticks) { visibility: hidden; }
+/* Layers the camera moves keep one raster: scaling them is compositor work,
+   never a repaint per frame. */
+/* Whole-scene sheets keep their states unpromoted: a transform there would
+   become the containing block of the art that has to cover the sheet. */
+.cv-spread, .cv-spread :is(.fg-head, .fg-bg), .cv-spread:not([data-whole]) .fg-states, .fg-opening :is(.lane, .request, .portrait) { will-change: transform; }
+/* The shadow only shows while the board does; it fades by opacity alone. */
+.cv-spread::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  /* The hairline keeps a dark sheet's edge on the night board. */
+  box-shadow: var(--component-sheet-shadow), 0 0 0 var(--component-line) color-mix(in srgb, var(--color-light) 10%, transparent); opacity: 0;
+  transition: opacity var(--motion-duration-medium) var(--motion-easing-productive-standard);
+}
+.cv-stage[data-travelling] .cv-spread::before { opacity: 1; }
+
+/* ------------------------------------------------------------ bar */
+.cv-bar {
+  position: fixed; z-index: 50; top: 0; left: 0; right: 0; height: var(--component-bar);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--space-edge);
+  color: var(--color-light); pointer-events: none;
+  transition: color var(--motion-duration-medium) var(--motion-easing-productive-standard);
+}
+.fg-page:is([data-ground="paper"], [data-ground="rose"]) .cv-bar { color: var(--color-paper-ink); }
+/* Over art the bar keeps its own dark ground, fading down into the sheet. */
+.cv-bar::before {
+  content: ""; position: absolute; inset: 0 0 -60% 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--color-ink) 72%, transparent), transparent);
+  transition: opacity var(--motion-duration-medium) var(--motion-easing-productive-standard);
+}
+.fg-page:is([data-ground="paper"], [data-ground="rose"]) .cv-bar::before { opacity: 0; }
+/* The rose sheet has its art on the brand's side: the brand reads in light
+   on the picture, the links in ink on the rose ground. */
+@media (min-width: 901px) {
+  .fg-page[data-ground="rose"] .cv-brand { color: var(--color-light); }
+}
+/* Taller phones keep every chapter's art below the bar (sheet.css): the bar
+   sits on the sheet's own ground and needs no ground of its own. The
+   opening keeps it (its portrait runs under the bar on tablets). */
+@media (max-width: 900px) and (min-height: 761px) {
+  .fg-page[data-at]:not([data-at="opening"]) .cv-bar::before { opacity: 0; }
+}
+.cv-bar a { pointer-events: auto; color: inherit; text-decoration: none; }
+/* On the opening the wordmark itself is the brand; the bar's would collide with
+   it. A server-rendered first frame (no data-at yet) rests on the opening too. */
+.fg-page:is([data-at="opening"], :not([data-at])) .cv-brand { visibility: hidden; }
+.cv-brand { font-family: var(--type-title-family); font-weight: var(--type-title-weight); font-size: var(--type-subhead-size); letter-spacing: var(--type-title-tracking); }
+.cv-bar nav { display: flex; gap: var(--space-xl); font-size: var(--type-small-size); font-weight: var(--type-small-weight); }
+.cv-bar :is(.cv-brand, nav a) { display: inline-flex; align-items: center; min-height: var(--component-target); }
+.cv-bar nav a:hover { text-decoration: underline; text-underline-offset: .35em; }
+.cv-bar a:focus-visible { outline: var(--component-focus-width) solid currentColor; outline-offset: var(--component-focus-offset); }
+
+/* ------------------------------------------------------------ closing */
+/* The last stop: the whole board in view and, on the paper beside it, one
+   invitation with one action. */
+.fg-closing {
+  position: absolute; z-index: 3; left: var(--space-edge); top: 50svh; translate: 0 -50%;
+  width: min(36vw, 30rem); color: var(--color-paper-ink); opacity: 0;
+}
+.fg-closing h2 {
+  font-family: var(--type-title-family); font-size: var(--type-title-size); font-weight: var(--type-title-weight);
+  line-height: var(--type-title-height); letter-spacing: var(--type-title-tracking); text-wrap: balance;
+}
+.fg-closing p { color: var(--color-paper-quiet); text-wrap: pretty; }
+.fg-closing .fg-closing-lede { margin-top: var(--space-lg); max-width: var(--component-measure); }
+.fg-closing-lede code { font-family: var(--type-code-family); font-size: .94em; }
+.fg-closing-command {
+  display: flex; align-items: center; gap: var(--space-md);
+  margin-top: var(--space-xxl); padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-control); background: var(--color-paper-ink); color: var(--color-paper);
+}
+.fg-closing-command code { flex: 1; min-width: 0; overflow-wrap: anywhere; font-family: var(--type-code-family); font-size: var(--type-code-size); font-weight: var(--type-code-weight); }
+.fg-closing-command button {
+  min-height: var(--component-target); padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-control);
+  background: var(--color-paper); color: var(--color-paper-ink); cursor: pointer;
+  font: var(--type-small-weight) var(--type-small-size) / 1 var(--type-small-family);
+}
+.fg-closing-command button:hover { background: var(--color-ruby); color: var(--color-ink); }
+.fg-closing .fg-links { margin-top: var(--space-lg); }
+.fg-closing .fg-links a { color: var(--color-paper-ink); text-decoration-color: color-mix(in srgb, var(--color-paper-ink) 35%, transparent); }
+.fg-closing .fg-closing-legal { margin-top: var(--space-xxl); font-size: var(--type-caption-size); line-height: var(--type-caption-height); }
+.fg-closing :focus-visible { outline: var(--component-focus-width) solid var(--color-ruby-deep); outline-offset: var(--component-focus-offset); }
+
+@media (max-width: 900px) {
+  .fg-closing { top: auto; bottom: calc(var(--space-foot) + var(--sheet-hidden, 0px)); translate: none; right: var(--space-edge); width: auto; }
+  .fg-closing h2 { font-size: var(--type-lead-size); line-height: var(--type-lead-height); }
+  .fg-closing .fg-closing-lede { margin-top: var(--space-sm); }
+  .fg-closing-command { margin-top: var(--space-lg); }
+  .fg-closing .fg-closing-legal { margin-top: var(--space-md); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-spread::before, .cv-bar, .cv-bar::before { transition: none; }
+}

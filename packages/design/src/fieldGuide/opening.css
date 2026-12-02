@@ -1,0 +1,95 @@
+/* The opening sheet: the approved portrait and the wordmark, then the goal,
+   then the lane. opening.ts drives --opening-phase and --lane-phase from the
+   sheet's dwell on the board. */
+
+.fg-opening { display: block; overflow: hidden; color: var(--color-light); background: var(--color-ink); }
+.fg-opening .screen {
+  --phase: var(--opening-phase, 0);
+  --next: var(--lane-phase, 0);
+  --travel: clamp(0, var(--phase) * 1.3, 1);
+  --wide: min(84vw, 72svh);
+  /* Where the portrait starts (full bleed, slightly pushed in) and where its
+     plate settles; phones start on the whole picture instead. */
+  --start-top: 0px; --start-height: 100%; --start-zoom: 1.32; --start-edge: 0%; --plate-top: 9svh;
+  /* Part of the sheet a phone toolbar may cover: nothing you read sits there. */
+  --hidden: var(--sheet-hidden, 0px);
+  position: absolute; inset: 0; overflow: hidden; isolation: isolate;
+}
+.fg-opening :is(p, h1, h2) { margin: 0; }
+
+/* Portrait: full bleed at first, then it settles into a framed plate. */
+.fg-opening .portrait { position: absolute; left: 50%; top: calc(var(--start-top) + (var(--plate-top) - var(--start-top)) * var(--travel)); translate: -50% 0; overflow: hidden;
+  width: calc(100% + (var(--wide) - 100%) * var(--travel));
+  height: calc(var(--start-height) + (var(--wide) * 2 / 3 - var(--start-height)) * var(--travel));
+  --fade: calc(var(--travel) * 18%);
+  --edge: max(var(--fade), var(--start-edge));
+  mask-image: linear-gradient(to right, transparent, var(--color-shade) var(--fade), var(--color-shade) calc(100% - var(--fade)), transparent),
+    linear-gradient(transparent, var(--color-shade) var(--edge), var(--color-shade) calc(100% - var(--edge)), transparent);
+  mask-composite: intersect;
+}
+.fg-opening .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 46% 37%; transform: scale(calc(var(--start-zoom) - (var(--start-zoom) - 1) * var(--travel))); transform-origin: 44% 39%; }
+.fg-opening .portrait::after {
+  content: ""; position: absolute; inset: 0; opacity: calc(1 - var(--travel));
+  background: linear-gradient(110deg, color-mix(in srgb, var(--color-ink) 50%, transparent), transparent 53%), linear-gradient(to top, color-mix(in srgb, var(--color-ink) 72%, transparent), transparent 35%);
+}
+
+/* Intro: the verbs, the wordmark, one line of identification. */
+.fg-opening .intro { position: absolute; inset: 0; padding: var(--space-edge); transform: translateY(calc(-135svh * var(--phase))); pointer-events: none; }
+.fg-opening .verbs { position: absolute; top: calc(var(--component-bar) + var(--space-xl)); font-family: var(--type-title-family); font-size: var(--type-title-size); font-weight: var(--type-title-weight); line-height: var(--type-display-height); letter-spacing: var(--type-display-tracking); }
+.fg-opening .intro h1 { position: absolute; bottom: calc(7svh + var(--hidden)); left: var(--space-edge); font-family: var(--type-display-family); font-size: var(--component-intro-word); font-weight: var(--type-display-weight); line-height: 1; letter-spacing: var(--type-display-tracking); }
+.fg-opening .description { position: absolute; bottom: calc(4svh + var(--hidden)); font-size: var(--type-body-size); line-height: var(--type-body-height); }
+
+/* The goal. */
+.fg-opening .request { position: absolute; inset: 60svh 0 auto; padding: 0 var(--space-edge); text-align: center;
+  opacity: min(clamp(0, (var(--phase) - .55) * 4, 1), clamp(0, 1 - var(--next) * 5, 1));
+  transform: translateY(calc(10svh * (1 - var(--phase))));
+}
+.fg-opening :is(.request h2, .lane h2, .follow) { font-family: var(--type-display-family); font-size: var(--type-display-size); font-weight: var(--type-display-weight); line-height: 1.08; letter-spacing: var(--type-display-tracking); }
+.fg-opening .request h2 { margin-bottom: var(--space-md); }
+.fg-opening :is(.request p, .lane p) { font-size: var(--type-body-size); line-height: var(--type-body-height); color: var(--color-light-muted); text-wrap: pretty; }
+.fg-opening .request p { max-width: 40ch; margin-inline: auto; text-wrap: balance; }
+
+/* The world the lane opens onto, revealed by tiles. */
+.fg-opening .clip-definitions { position: absolute; }
+.fg-opening .world { position: absolute; inset: 0; background: var(--color-ink); clip-path: url(#world-tiles); pointer-events: none; }
+.fg-opening[data-world-open] .world { clip-path: none; }
+.fg-opening .world img { display: block; height: 100%; width: min(100%, 120svh); margin-left: auto; object-fit: cover; object-position: center 32%; mask-image: linear-gradient(90deg, transparent, var(--color-shade) 32%); }
+.fg-opening .world::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, color-mix(in srgb, var(--color-ink) 90%, transparent) 0%, color-mix(in srgb, var(--color-ink) 56%, transparent) 21%, transparent 64%); }
+.fg-opening .follow { position: absolute; inset: 60svh var(--space-edge) auto; text-align: center; pointer-events: none;
+  opacity: clamp(0, min((var(--next) - .18) * 8, (.54 - var(--next)) * 9), 1);
+}
+.fg-opening .lane { position: absolute; left: var(--space-edge); right: var(--space-edge); bottom: calc(var(--space-foot) + var(--hidden)); opacity: clamp(0, (var(--next) - .53) * 8, 1); }
+.fg-opening .lane p { max-width: 42ch; margin-top: var(--space-md); opacity: clamp(0, (var(--next) - .84) * 8, 1); }
+
+/* Each beat's one action. */
+.fg-opening .guide-entry {
+  display: inline-flex; align-items: center; min-height: var(--component-target); margin-top: var(--space-md);
+  color: inherit; font-weight: var(--type-small-weight); text-decoration: underline; text-underline-offset: .3em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.fg-opening .guide-entry:hover { text-decoration-color: currentColor; }
+.fg-opening .lane .guide-entry { visibility: hidden; }
+.fg-opening[data-world-open] .lane .guide-entry { visibility: visible; }
+.fg-opening a:focus-visible { outline: var(--component-focus-width) solid currentColor; outline-offset: var(--component-focus-offset); }
+
+/* Phones: the whole picture at its own proportion, never cropped. The
+   portrait starts as a full-width plate midway between the verbs and the
+   wordmark; the lane's world sits under the bar with the lane copy below it.
+   As the goal comes in, the verbs and wordmark fade where they stand instead
+   of sliding up: across a phone's full width they would run through the
+   picture and the bar. */
+@media (max-width: 700px) {
+  .fg-opening .screen {
+    --start-height: calc(100vw * 2 / 3); --start-zoom: 1; --start-edge: 12%; --plate-top: 20svh;
+    --verbs-end: calc(var(--component-bar) + var(--space-xl) + 3 * var(--type-title-size) * var(--type-display-height));
+    --word-top: calc(91svh - var(--hidden) - 31vw);
+    --start-top: max(calc(var(--verbs-end) + var(--space-md)), calc((var(--verbs-end) + var(--word-top)) / 2 - 100vw / 3));
+  }
+  .fg-opening .intro { transform: translateY(calc(-8svh * var(--phase))); opacity: clamp(0, 1 - var(--phase) * 3, 1); }
+  .fg-opening .world img {
+    width: 100%; height: auto; aspect-ratio: 3 / 2; margin-top: calc(var(--component-bar) + var(--space-lg));
+    mask-image: linear-gradient(transparent, var(--color-shade) 12%, var(--color-shade) 78%, transparent);
+  }
+  .fg-opening .intro h1 { font-size: 31vw; bottom: calc(9svh + var(--hidden)); }
+  .fg-opening .description { bottom: calc(5svh + var(--hidden)); }
+}

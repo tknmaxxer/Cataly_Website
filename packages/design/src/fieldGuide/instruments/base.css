@@ -1,0 +1,55 @@
+/* Shared instrument primitives. Every instrument builds from these so the
+   page has one control language: a key you select, a button you press, a
+   solid surface that groups, a paper object you handle. No glass, blur,
+   glow or decorative pills (DESIGN.md). */
+
+.fg-art [data-instrument], .fg-art .example-log { min-width: 0; margin: 0; }
+.fg-art [data-instrument] [hidden] { display: none !important; }
+.fg-art [data-instrument] :is(button, select, a, label) { cursor: pointer; }
+.fg-art [data-instrument] [aria-disabled="true"] { cursor: default; }
+.fg-art [data-instrument] :focus-visible { outline: var(--component-focus-width) solid var(--scene-accent); outline-offset: var(--component-focus-offset); }
+
+/* Label: names a field or a group. Sentence case, never mono, never uppercase. */
+.fg-label { display: block; font-size: var(--type-caption-size); font-weight: var(--type-caption-weight); line-height: var(--type-caption-height); letter-spacing: var(--type-caption-tracking); color: var(--scene-muted); }
+
+/* Surface: groups related controls on the scene's own ground. */
+.fg-surface { background: var(--scene-surface); border: var(--component-line) solid var(--scene-line); border-radius: var(--radius-control); }
+
+/* Paper: a document you handle (the brief, the report). The one raised object. */
+.fg-paper { background: var(--color-paper); color: var(--color-paper-ink); border-radius: var(--radius-slip); box-shadow: var(--component-paper-shadow); }
+
+/* Key: one choice in a set (radio or toggle). Checked keys take the accent. */
+.fg-key {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-sm);
+  min-height: var(--component-target); padding: 0 var(--space-md);
+  border: var(--component-line) solid var(--scene-line); border-radius: var(--radius-control);
+  background: transparent; color: var(--scene-fg);
+  font: var(--type-small-weight) var(--type-small-size) / 1 var(--type-small-family);
+  transition: background-color var(--motion-duration-quick) var(--motion-easing-productive-standard), border-color var(--motion-duration-quick), color var(--motion-duration-quick);
+}
+.fg-key:hover { border-color: var(--scene-fg); }
+:is(input:checked + .fg-key, .fg-key:has(input:checked), .fg-key[aria-pressed="true"], .fg-key[aria-checked="true"]) { background: var(--scene-accent); border-color: var(--scene-accent); color: var(--scene-on-accent); }
+:is(.fg-key:has(input:focus-visible)) { outline: var(--component-focus-width) solid var(--scene-accent); outline-offset: var(--component-focus-offset); }
+
+/* Button: an action. One filled button per instrument; the rest are quiet. */
+.fg-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-sm);
+  min-height: var(--component-target); padding: 0 var(--space-lg);
+  border: 0; border-radius: var(--radius-control);
+  background: var(--scene-fg); color: var(--scene-bg);
+  font: var(--type-small-weight) var(--type-small-size) / 1 var(--type-small-family);
+  transition: background-color var(--motion-duration-quick) var(--motion-easing-productive-standard), color var(--motion-duration-quick);
+}
+.fg-button:hover { background: var(--scene-accent); color: var(--scene-on-accent); }
+.fg-button--quiet { background: transparent; color: var(--scene-fg); box-shadow: inset 0 0 0 var(--component-line) var(--scene-line); }
+.fg-button--quiet:hover { background: var(--scene-surface-strong); color: var(--scene-fg); }
+.fg-button[aria-disabled="true"], .fg-button:disabled { opacity: .45; pointer-events: none; }
+
+/* Status: a state in words, coloured only by its meaning. */
+.fg-status { font-size: var(--type-small-size); font-weight: var(--type-small-weight); color: var(--scene-muted); }
+.fg-status[data-tone="ok"] { color: var(--scene-ok); }
+.fg-status[data-tone="warn"] { color: var(--scene-warn); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-key, .fg-button { transition: none; }
+}

@@ -1,0 +1,206 @@
+---
+name: "Cataly"
+version: "alpha"
+colors:
+  # Board paper: the opening loader's porcelain, the surface every scene lies on.
+  paper: "#fff9f3"
+  paperMark: "#e9d3cb"
+  paperInk: "#2a1420"
+  paperQuiet: "#6b4a58"
+  # Scene grounds, one per chapter family.
+  ink: "#1c131d"
+  wine: "#2b1226"
+  dusk: "#1f1833"
+  crimson: "#5d0b20"
+  crimsonDeep: "#2a0812"
+  rose: "#f3e7e1"
+  # Type on dark and on rose.
+  light: "#fff6f1"
+  lightMuted: "#d9c4cb"
+  roseMuted: "#5e3d4f"
+  # One accent, used rarely; its deep form is for light grounds.
+  ruby: "#ff5b78"
+  rubyDeep: "#a80c2a"
+  apricot: "#ffd0a0"
+  # Status only.
+  mint: "#8fe0b4"
+  mintDeep: "#1d6e46"
+  amber: "#f4b183"
+  shade: "#12060c"
+  # Semantic roles.
+  canvas: "{colors.ink}"
+  text: "{colors.light}"
+  muted: "{colors.lightMuted}"
+  stroke: "{colors.paperMark}"
+  accent: "{colors.ruby}"
+  action: "{colors.light}"
+  onAction: "{colors.ink}"
+  focus: "{colors.ruby}"
+typography:
+  display:
+    size: "clamp(3rem, 8.4vw, 8.4rem)"
+    family: "\"Bodoni Moda\", Georgia, serif"
+    weight: 700
+    height: 0.98
+    tracking: "-.055em"
+  title:
+    size: "clamp(2.25rem, 4.1vw, 4.25rem)"
+    family: "\"Bodoni Moda\", Georgia, serif"
+    weight: 700
+    height: 1.02
+    tracking: "-.04em"
+  lead:
+    size: "clamp(1.5rem, 2.3vw, 2.125rem)"
+    family: "\"Bodoni Moda\", Georgia, serif"
+    weight: 700
+    height: 1.12
+    tracking: "-.025em"
+  subhead:
+    size: "1.375rem"
+    family: "\"DM Sans\", system-ui, sans-serif"
+    weight: 500
+    height: 1.25
+    tracking: "-.01em"
+  body:
+    size: "1rem"
+    family: "\"DM Sans\", system-ui, sans-serif"
+    weight: 400
+    height: 1.6
+    tracking: "normal"
+  small:
+    size: ".875rem"
+    family: "\"DM Sans\", system-ui, sans-serif"
+    weight: 500
+    height: 1.45
+    tracking: "normal"
+  caption:
+    size: ".8125rem"
+    family: "\"DM Sans\", system-ui, sans-serif"
+    weight: 500
+    height: 1.4
+    tracking: ".01em"
+  code:
+    size: ".9375rem"
+    family: "\"JetBrains Mono\", ui-monospace, monospace"
+    weight: 500
+    height: 1.5
+    tracking: "normal"
+  numeral:
+    size: "clamp(2.5rem, 4.4vw, 4rem)"
+    family: "\"DM Sans\", system-ui, sans-serif"
+    weight: 500
+    height: 1
+    tracking: "-.03em"
+spacing:
+  xs: ".25rem"
+  sm: ".5rem"
+  ms: ".75rem"
+  md: "1rem"
+  lg: "1.5rem"
+  xl: "2rem"
+  xxl: "3rem"
+  huge: "4rem"
+  vast: "6rem"
+  edge: "clamp(1.5rem, 6vw, 7rem)"
+  top: "clamp(5.5rem, 15svh, 10rem)"
+  foot: "clamp(2rem, 7svh, 5rem)"
+rounded:
+  control: "10px"
+  sheet: "18px"
+  slip: "4px"
+  round: "999px"
+components:
+  target: "2.75rem"
+  line: "1px"
+  focusWidth: "2px"
+  focusOffset: "3px"
+  measure: "34rem"
+  column: "min(40vw, 34rem)"
+  bar: "4.5rem"
+  paperShadow: "0 24px 48px -24px color-mix(in srgb, var(--color-shade) 70%, transparent)"
+  sheetShadow: "0 50px 90px -40px color-mix(in srgb, var(--color-paper-ink) 60%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--color-paper-ink) 40%, transparent)"
+  boardTile: "96px 92px"
+  boardPerspective: "1500px"
+  boardGap: ".05"
+  boardTravel: ".95"
+  boardPull: ".42"
+  boardPullNarrow: ".3"
+  boardTilt: "10"
+  boardTiltNarrow: "6"
+  boardSmoothing: "95"
+  boardLiftHead: "110"
+  boardLiftStates: "64"
+  boardLiftArt: "18"
+  boardOverview: ".24"
+  scrim: "linear-gradient(to right, color-mix(in srgb, var(--scene-bg) 92%, transparent) 0%, color-mix(in srgb, var(--scene-bg) 72%, transparent) 34%, transparent 62%)"
+  scrimNarrow: "linear-gradient(to bottom, color-mix(in srgb, var(--scene-bg) 70%, transparent), transparent 24% 40%, color-mix(in srgb, var(--scene-bg) 88%, transparent) 66%, var(--scene-bg) 86%)"
+  openingPaper: "{colors.paper}"
+  openingWeight: 700
+  introRuntime: "2200ms"
+  introWord: "clamp(4rem, 19vw, 27rem)"
+  introStroke: "2px"
+  introSkipSize: ".875rem"
+motion:
+  duration:
+    instant: "70ms"
+    quick: "110ms"
+    short: "150ms"
+    medium: "240ms"
+    long: "400ms"
+    signature: "1350ms"
+  easing:
+    productive:
+      standard: "cubic-bezier(.2,0,0,1)"
+      entrance: "cubic-bezier(0,0,.2,1)"
+      exit: "cubic-bezier(.4,0,1,1)"
+    expressive:
+      standard: "cubic-bezier(.4,0,.2,1)"
+      entrance: "cubic-bezier(.2,.7,.2,1)"
+      exit: "cubic-bezier(.5,0,.75,0)"
+---
+# Cataly — design contract
+
+## Experience
+A developer arrives with a software task, sees who Cataly is, installs it, then follows one request through the room, a lane, evidence, approval, operations and other machines. The page is one very large board of paper: the opening and every chapter are sheets laid out on it, and scrolling moves a camera across the board (owner, 2026-12-01: "엄청 큰 도화지 위에 각 요소들이 3D 로 트랜지션 … hero -> 1 -> 2 할 때 그 KPR 처럼"). Between sheets the camera pulls back so the board and neighbouring sheets show, tilts toward the next sheet and lifts each sheet's title, instrument and art to different depths; at rest it sits flat on one sheet. The last stop is the whole board with the invitation to install. The sheets lie along the stroke of a C, Cataly's initial (owner, 2026-12-02: "마지막에 모여 있는거 C 처럼"): the camera writes the letter from the top right, leftwards, down the side and rightwards along the foot, and the overview shows it whole. The letter stays round on every screen (owner, 2026-12-02: "모바일도 둥근 C로"): landscape sheets draw a tall C (three along the top and the foot, three down the side), a phone's upright sheets a wide one (four along the top and the foot, one at the side); the board takes the stroke closer to a round C at the screen's proportion. Installation comes right after the opening. Scroll stays native everywhere; only the camera is smoothed. There is no chapter rail and no visible page scrollbar (owner, 2026-12-01).
+
+## Foundations
+- **Board.** `paper` with the loader's crescent-and-jewel marks in `paperMark` (the loader's own mark path, painted once by the board in the `paperMark` token colour). It is only seen while the camera travels and at the closing overview. Between chapters the board is at night: `shade`, its marks faint, so a move never flashes paper between two dark scenes; it turns to paper only as the camera pulls back to the closing overview (owner, 2026-12-02: "전환은 다양하게 해도 되는데 연결감만 제대로"). Text on the paper board uses `paperInk`; on the night board the bar reads in `light`.
+- **Scenes.** Each chapter sets one ground (`ink`, `wine`, `dusk`, `crimson`, `rose`) and reads its type from `light`/`lightMuted` or, on `rose`, `paperInk`/`roseMuted`. The accent is `ruby` on dark grounds and `rubyDeep` on rose; `apricot` is the accent on crimson. Status colours (`mint`, `amber`) only mark states.
+- **No decoration surfaces.** No glass, backdrop blur, glow blobs, radial washes or gradient text. The evidence lens is the one optical surface on the page (it saturates and sharpens what is under it, no blur), because the lens is the instrument. A surface is either the scene ground, a solid tint of it (`color-mix` with its own text colour) or a paper object (brief, report) with `paperShadow`.
+- **Contrast (computed, WCAG 2.x, solid grounds).**
+
+  | Text | Ground | Ratio |
+  | --- | --- | --- |
+  | light / lightMuted | ink | 17.0 / 11.0 |
+  | light / lightMuted | wine | 16.2 / 10.4 |
+  | light / lightMuted | dusk | 15.9 / 10.3 |
+  | light / lightMuted / apricot | crimson | 12.8 / 8.3 / 9.6 |
+  | paperInk / roseMuted / rubyDeep / mintDeep | rose | 14.2 / 7.7 / 6.3 / 5.1 |
+  | paperInk / paperQuiet | paper | 16.5 / 7.3 |
+  | ruby | ink / wine / dusk | 6.1 / 5.8 / 5.7 |
+  | ink on ruby, crimson on apricot (filled controls) | — | 6.1 / 9.6 |
+  | mint / amber | ink | 11.6 / 9.9 |
+
+  Text over art is only placed on a `scrim`; its contrast is checked in the page stories, not assumed.
+
+## Typography
+Bodoni Moda (bold) sets the wordmark, chapter titles and the few large serif phrases (`lead`). DM Sans sets everything else. JetBrains Mono is only for text a reader copies or reads as code: install commands and the example brief field (owner, 2026-12-01). Labels, times and status are DM Sans; times use tabular figures. The scale is closed: `display`, `title`, `lead`, `subhead`, `body`, `small`, `caption`, `code`, `numeral`. No uppercase labels, no eyebrow or numbered kicker above titles, no single accented word in a heading, no middle-dot meta strings, no arrows appended to link text. Headings use `text-wrap: balance`, body `pretty`; body lines stay under `measure`.
+
+## Space and layout
+Whitespace carries the hierarchy (owner, 2026-12-01: "여백이 매우 중요해"). Spacing comes from the 4px scale. Inside a group: `sm`–`md`; between groups: `xl`–`xxl`; around the sheet: `edge`; a title starts at `top`, below the fixed bar. Every sheet is exactly one viewport. Its column (title, instrument, caption) sits on the side the art leaves free, `column` wide, left-aligned to `edge`; the caption follows the instrument at `xl`, never pinned to the far bottom. Phones use one column under the title, and nothing on a phone is cut (owner, 2026-12-02: "모바일에서 화면 잘리지 않게 … 그 배경도 잘리지 않게"): a sheet is as tall as the large viewport, so its ground reaches the bottom whether toolbars show or not, while everything you read sits inside the small viewport; every beat fits above its marks (the shortest phones take one step less air, and a column that still overflows zooms down, never below 85%); pictures keep their whole 3:2 composition (see Imagery). On phones with the height for it, a chapter's art band starts under the bar, so the bar never sits on a picture, and the beat marks follow the tallest beat rather than the foot of the screen; the whole-scene sheets (lane split, evidence lens) put their controls and caption right under the title too, and the check record opens into the room below them; the evidence band always sits under the bar so the lens fits between the bar and the title; on the opening the verbs and wordmark fade in place instead of sliding through the portrait and the bar (owner, 2026-12-02: "글자나 컴포넌트가 겹치는게 있고"). Nothing is centred except where symmetry is the idea (the closing invitation).
+
+## Components and states
+- **Board** (`src/fieldGuide/board.js`): stage, paper, world and track. Values: `board*` tokens. Reduced motion: the camera cuts between sheets, no pull-back, tilt or lift.
+- **Bar**: brand at left, Install and GitHub at right; light on dark sheets, `paperInk` on the board and rose sheets, except where the bar lies on a picture (the rose sheet's brand on wide screens).
+- **Sheet**: a chapter's ground, art, title, beats and an optional beat indicator. Only the sheet under the resting camera takes input. At rest a sheet is the whole screen with square corners; its `sheet` radius shows only while the board does (travel and the closing overview), never as paper in the screen's corners (owner, 2026-12-02: "모바일에서 둥글게 짤리는 부분").
+- **Instruments**: install picker with command and copy, fit check (one row of keys each for system and processor, the verdict in words; no native selects), sealed brief, room routing, lane split, evidence lens, approval seal, ops tape, worker wiring. Each has focus-visible, hover and the states its story lists. Pills are only for real controls; status is text.
+- **Closing**: the whole board in view, one invitation, the install command with copy as the primary action, GitHub as a text link, licence as small print.
+
+## Motion
+One signature: the board camera. Each move between sheets has its own kind, after the KPR scroll presentation (owner, 2026-12-01: "판 사이 이동할 때 너무 모양이 같아. KPR 식으로 다양하게"): lift (the hero shrinks into a card on the board), flip (the next page is laid down from its lower edge), whip (a fast pan with trailing layers), mosaic (glyph tiles; words fade before tiles reach them), dive (over the board from above), spin (the paper turns), rise (a parallax rise), deal (the next sheet lands like a dealt card), overview (the whole board). The kind per arrival is chosen with the direction of the move (src/fieldGuide/fieldGuide.js). The kinds vary; the connection does not (owner, 2026-12-02: "전환은 다양하게 해도 되는데 연결감만 제대로"): sheets lie edge to edge on one grid (`boardGap`), so the next one is the neighbour already at the edge; the board stays at night between chapters; and in every kind the leaving sheet's layers run on ahead while the arriving sheet's come in from the same side, the title fastest and the art slowest. Within a sheet, beats hand over in turn: the old one clears in `short`, then the new one enters, never two layers of words at once. Every other motion answers an action (select, seal, copy, approve) in `quick`–`medium`. Travel is scroll-scrubbed, so it reverses exactly. Reduced motion: no camera travel, no loader, beats switch instantly.
+
+## Imagery
+The approved opening portrait and the single-outfit scene set (`src/assets/scene-*.webp`, provenance in `assets.json`). Art is never text background behind instruments without a scrim, and never cut by a shape: a choice in an instrument may push the camera in slightly on wide screens, nothing more. On phones art is never cropped: a chapter's band shows the whole picture, full width when the screen has the height, otherwise smaller and centred with its sides fading into the ground, and without push-in; the opening starts on the whole portrait as a full-width plate. No KPR media ships.
+
+## Governance
+Change values here, run `bun run tokens`, then `bun run test`, `bun run test-storybook` and `bun run build-storybook`. Components read only generated custom properties. Storybook is the review surface; `bun run build` at the repository root builds the full page.

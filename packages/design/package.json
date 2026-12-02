@@ -1,0 +1,55 @@
+{
+  "name": "cataly-website-design",
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./field-guide": "./src/fieldGuide/fieldGuide.js",
+    "./styles.css": "./src/fieldGuide/styles.css",
+    "./tokens.css": "./generated/tokens.css",
+    "./tokens": "./generated/tokens.ts",
+    "./assets/*": "./src/assets/*"
+  },
+  "files": [
+    "src",
+    "generated",
+    "DESIGN.md",
+    "llms.txt"
+  ],
+  "scripts": {
+    "tokens": "uv run --script scripts/design-tokens DESIGN.md --out generated/tokens.css --ts generated/tokens.ts --catalog generated/catalog.generated.json",
+    "tokens:check": "bun run tokens --check",
+    "design:lint": "designmd lint DESIGN.md",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "test": "vitest run --project=tokens",
+    "test-storybook": "vitest run --project=storybook",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@google/design.md": "0.4.0",
+    "@storybook/addon-a11y": "~10.6.0",
+    "@storybook/addon-docs": "~10.6.0",
+    "@storybook/addon-mcp": "~10.6.0",
+    "@storybook/addon-vitest": "~10.6.0",
+    "@storybook/react-vite": "~10.6.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitest/browser-playwright": "^4.0.0",
+    "playwright": "^1.58.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "storybook": "~10.6.0",
+    "typescript": "~6.0.3",
+    "vite": "^7.0.0",
+    "vitest": "^4.0.0"
+  }
+}

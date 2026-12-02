@@ -1,0 +1,10 @@
+:host{display:block;position:absolute;inset:0;z-index:50;overflow:hidden;pointer-events:none;contain:strict;color:var(--color-canvas);--runtime:var(--component-intro-runtime)}
+*,*::before,*::after{box-sizing:border-box}
+.strip{position:absolute;inset:0;background:var(--component-opening-paper);clip-path:inset(var(--top) 0 var(--bottom) 0);animation:unfold var(--runtime) var(--motion-easing-expressive-standard) both}
+@keyframes unfold{0%,57%{transform:translateX(0)}94%,100%{transform:translateX(var(--exit))}}
+.field{position:absolute;inset:-12%;width:124%;height:124%;color:var(--color-wine);animation:engrave var(--runtime) var(--motion-easing-expressive-standard) both}
+@keyframes engrave{0%{opacity:.12;transform:scale(.94)}20%{opacity:.78}54%,100%{opacity:0;transform:scale(1.07)}}
+.signature{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--type-display-family);font-size:var(--component-intro-word);font-weight:var(--component-opening-weight);line-height:1;letter-spacing:var(--type-display-tracking);animation:imprint var(--runtime) var(--motion-easing-expressive-standard) both}
+@keyframes imprint{0%{clip-path:inset(48% 0);transform:translateY(.045em)}37%,100%{clip-path:inset(0);transform:none}}
+.skip{position:absolute;z-index:1;right:var(--space-edge);bottom:var(--space-lg);min-height:var(--component-target);padding:var(--space-sm) var(--space-md);background:var(--component-opening-paper);color:var(--color-canvas);border:var(--component-line) solid var(--color-stroke);font-family:var(--component-opening-mono);font-size:var(--component-intro-skip-size);pointer-events:auto;cursor:pointer}.skip:focus-visible{outline:var(--component-focus-width) solid var(--color-wine);outline-offset:var(--space-xs)}
+@media(prefers-reduced-motion:reduce){:host{display:none}.strip,.field,.signature{animation:none}}

@@ -1,0 +1,21 @@
+# Cataly website design
+AGENTS.md — commands, ownership and rules.
+DESIGN.md — canonical values and rules (single value source).
+brief.md — approved audience, task and scope.
+taste.md — owner picks behind the direction.
+generated/tokens.css — compiled CSS custom properties.
+generated/tokens.ts — typed colours and motion.
+generated/catalog.generated.json — foundation specimens.
+src/fieldGuide/board.js — the board camera: sheets on one paper, native scroll drives travel, overview at the end.
+src/fieldGuide/fieldGuide.js — page markup and mounting (bar, track, stage, sheets, closing).
+src/fieldGuide/content.js — chapter copy, art and structure in reading order.
+src/fieldGuide/sheet.js, sheet.css — one chapter sheet, its beats and layout.
+src/fieldGuide/opening.ts, opening.css — the opening sheet and loader hookup.
+src/fieldGuide/instruments/ — install, fit, brief, sentence, room, lanes, evidence, approval, ops, workers; base.css holds shared primitives.
+src/components/Homepage.tsx, Sheet.tsx — React wrappers for Storybook (the site renders pageHtml() on the server instead).
+src/components/openingIntro.ts, intro.css — first-visit loader: server-rendered markup (declarative shadow root) and the <head> gate that decides it before the first paint.
+src/assets/ — imagery, fonts, licences and provenance (assets.json).
+stories/ — foundations, per-sheet stories, instrument interaction stories, the full page.
+test/tokens.test.ts — token freshness and literal checks.
+scripts/design-tokens — compiles DESIGN.md into generated/ (run with `bun run tokens`).
+../../src/pages/index.astro — the site page that renders Homepage.

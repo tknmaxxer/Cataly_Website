@@ -1,0 +1,151 @@
+/* A chapter sheet: one viewport on the board. The art fills the side the
+   character faces from; the title, the instrument and its caption share one
+   column on the other side, on the scene's own ground. Values come only from
+   generated tokens (DESIGN.md). */
+
+.fg { font-family: var(--type-body-family); font-size: var(--type-body-size); line-height: var(--type-body-height); }
+.fg *, .fg *::before, .fg *::after { box-sizing: border-box; }
+.fg :is(ul, ol) { list-style: none; margin: 0; padding: 0; }
+.fg :is(p, h2, h3, h4, figure) { margin: 0; }
+.fg :focus-visible { outline: var(--component-focus-width) solid var(--scene-accent, var(--color-focus)); outline-offset: var(--component-focus-offset); }
+.fg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ------------------------------------------------------------ scene colours */
+.fg-chapter, .fg-closing {
+  --scene-bg: var(--color-ink);
+  --scene-fg: var(--color-light);
+  --scene-muted: var(--color-light-muted);
+  --scene-accent: var(--color-ruby);
+  --scene-on-accent: var(--color-ink);
+  --scene-ok: var(--color-mint);
+  --scene-warn: var(--color-amber);
+  --scene-line: color-mix(in srgb, var(--scene-fg) 20%, transparent);
+  --scene-surface: color-mix(in srgb, var(--scene-fg) 7%, var(--scene-bg));
+  --scene-surface-strong: color-mix(in srgb, var(--scene-fg) 14%, var(--scene-bg));
+  color: var(--scene-fg);
+}
+.fg-chapter[data-theme="wine"] { --scene-bg: var(--color-wine); }
+.fg-chapter[data-theme="dusk"] { --scene-bg: var(--color-dusk); }
+.fg-chapter[data-theme="crimson"] { --scene-bg: var(--color-crimson); --scene-accent: var(--color-apricot); --scene-on-accent: var(--color-crimson-deep); }
+.fg-chapter[data-theme="rose"] {
+  --scene-bg: var(--color-rose); --scene-fg: var(--color-paper-ink); --scene-muted: var(--color-rose-muted);
+  --scene-accent: var(--color-ruby-deep); --scene-on-accent: var(--color-light); --scene-ok: var(--color-mint-deep);
+}
+
+/* ------------------------------------------------------------ sheet face */
+.fg-screen {
+  position: absolute; inset: 0;
+  display: grid; grid-template-columns: var(--component-column) minmax(0, 1fr);
+  padding: var(--space-top) var(--space-edge) calc(var(--space-foot) + var(--sheet-hidden, 0px));
+  transform-style: preserve-3d;
+  background: var(--scene-bg);
+}
+[data-col="right"] .fg-screen { grid-template-columns: minmax(0, 1fr) var(--component-column); }
+
+/* Art: the portrait owns the far side and fades into the ground under the column. */
+.fg-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.fg-portrait { position: absolute; top: 0; right: 0; display: block; width: 72%; height: 100%; object-fit: cover; object-position: 50% 26%; mask-image: linear-gradient(to right, transparent, var(--color-shade) 34%); }
+[data-col="right"] .fg-portrait { right: auto; left: 0; mask-image: linear-gradient(to left, transparent, var(--color-shade) 34%); }
+
+/* Column: title, then the live beat (instrument, caption), then the beat marks. */
+.fg-column {
+  grid-column: 1; position: relative; z-index: 2;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; row-gap: var(--space-xxl);
+  min-height: 0; transform-style: preserve-3d;
+}
+[data-col="right"] .fg-column { grid-column: 2; }
+.fg-head h2 {
+  font-family: var(--type-title-family); font-size: var(--type-title-size); font-weight: var(--type-title-weight);
+  line-height: var(--type-title-height); letter-spacing: var(--type-title-tracking);
+  text-wrap: balance;
+}
+
+.fg-states { display: grid; min-height: 0; }
+/* Beats share one place, so they hand over in turn, never as two layers of
+   words: the leaving beat clears in `short`, then the next one comes in. */
+.fg-state {
+  grid-area: 1 / 1; display: grid; align-content: start; row-gap: var(--space-xl); min-height: 0;
+  transition: opacity var(--motion-duration-short) var(--motion-easing-productive-exit), translate var(--motion-duration-short) var(--motion-easing-productive-exit), visibility 0s linear var(--motion-duration-short);
+}
+.fg-state:not([data-pos="on"]) { opacity: 0; visibility: hidden; translate: 0 var(--space-lg); }
+.fg-state[data-pos="after"] { translate: 0 calc(-1 * var(--space-lg)); }
+.fg-state[data-pos="on"] {
+  transition: opacity var(--motion-duration-long) var(--motion-easing-expressive-entrance) var(--motion-duration-short), translate var(--motion-duration-long) var(--motion-easing-expressive-entrance) var(--motion-duration-short), visibility 0s;
+}
+.fg-art { position: relative; display: grid; min-width: 0; container-type: inline-size; }
+.fg-cap { max-width: var(--component-measure); }
+.fg-cap h3 {
+  margin-bottom: var(--space-sm);
+  font-family: var(--type-subhead-family); font-size: var(--type-subhead-size); font-weight: var(--type-subhead-weight);
+  line-height: var(--type-subhead-height); letter-spacing: var(--type-subhead-tracking);
+}
+.fg-cap p { color: var(--scene-muted); text-wrap: pretty; }
+
+/* Beat marks: how many beats this sheet has and which one is live. */
+.fg-ticks { display: flex; gap: var(--space-sm); }
+.fg-ticks li { width: var(--space-md); height: var(--space-xs); border-radius: var(--radius-round); background: var(--scene-line); transition: width var(--motion-duration-medium) var(--motion-easing-productive-standard), background-color var(--motion-duration-medium); }
+.fg-ticks li.is-on { width: var(--space-xl); background: var(--scene-accent); }
+
+/* Whole-scene instruments (lane split, evidence lens) take the sheet itself;
+   the column keeps only the title and caption over a scrim. */
+/* preserve-3d would make the column the art's containing block; whole-scene
+   art must resolve against the sheet face instead. */
+[data-whole] .fg-column { position: static; transform-style: flat; }
+[data-whole] .fg-state { align-content: end; }
+[data-whole] .fg-head { position: relative; z-index: 2; }
+[data-whole] .fg-state { position: static; }
+[data-whole] .fg-state > .fg-art { position: absolute; inset: 0; z-index: 1; }
+[data-whole] .fg-state > .fg-cap { position: relative; z-index: 2; align-self: end; grid-row: 2; }
+[data-whole] .fg-states { grid-template-rows: minmax(0, 1fr) auto; }
+
+/* Shared atoms for instruments. */
+.fg-art code { font-family: var(--type-code-family); font-size: var(--type-code-size); font-weight: var(--type-code-weight); }
+.fg-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-lg); row-gap: var(--space-sm); }
+.fg-links a { display: inline-flex; align-items: center; min-height: var(--component-target); color: var(--scene-fg); font-weight: var(--type-small-weight); text-decoration: underline; text-decoration-color: var(--scene-line); text-underline-offset: .3em; }
+.fg-links a:hover { text-decoration-color: currentColor; }
+
+/* ------------------------------------------------------------ phones */
+/* The art is a band across the top, just under the bar, so the bar never
+   sits on the picture; the title sits on the band's faded lower edge and
+   everything you read or press below it is on the scene's own ground. The
+   band shows the whole picture at its own proportion: full width when the
+   screen has the height for it, otherwise smaller and centred, its sides
+   fading into the ground. It is never cropped. The beat marks follow the
+   tallest beat instead of waiting at the foot of the screen. */
+@media (max-width: 900px) {
+  .fg-chapter { --art-band: min(100vw * 2 / 3, 42svh); --art-top: var(--component-bar); --art-rise: 12%; }
+  .fg-screen { grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--art-top) + var(--art-band) - var(--space-huge)); }
+  [data-col="right"] .fg-screen { grid-template-columns: minmax(0, 1fr); }
+  .fg-column, [data-col="right"] .fg-column { grid-column: 1; row-gap: var(--space-lg); }
+  .fg-chapter:not([data-whole]) .fg-column { grid-template-rows: auto auto auto; align-content: start; }
+  .fg-portrait, [data-col="right"] .fg-portrait {
+    top: var(--art-top); left: 50%; right: auto; translate: -50% 0; width: auto; max-width: 100%; height: var(--art-band); aspect-ratio: 3 / 2;
+    --side: clamp(0%, (100vw - var(--art-band) * 3 / 2) * 100, 12%);
+    mask-image: linear-gradient(to right, transparent, var(--color-shade) var(--side), var(--color-shade) calc(100% - var(--side)), transparent),
+      linear-gradient(to bottom, transparent, var(--color-shade) var(--art-rise), var(--color-shade) 52%, transparent);
+    mask-composite: intersect;
+  }
+  .fg-bg::after { content: ""; position: absolute; inset: var(--art-top) 0 auto; height: var(--art-band); background: var(--component-scrim-narrow); }
+  .fg-cap h3 { font-size: var(--type-body-size); font-weight: var(--type-small-weight); margin-bottom: var(--space-xs); }
+  .fg-cap p { font-size: var(--type-small-size); line-height: var(--type-small-height); }
+}
+/* Short phones need the bar's height for the beat: the band starts at the
+   top again, under the bar's own dark ground (board.css). */
+@media (max-width: 900px) and (max-height: 760px) {
+  .fg-chapter { --art-band: min(100vw * 2 / 3, 30svh); --art-top: 0px; --art-rise: 0%; }
+  .fg-head h2 { font-size: var(--type-lead-size); line-height: var(--type-lead-height); }
+}
+/* The shortest phones (toolbars shown): a smaller whole picture and one step
+   less air between parts, so every beat fits above its marks. */
+@media (max-width: 900px) and (max-height: 600px) {
+  .fg-chapter { --art-band: min(100vw * 2 / 3, 24svh); }
+  .fg-column, [data-col="right"] .fg-column { row-gap: var(--space-md); }
+  .fg-state { row-gap: var(--space-md); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fg-state, .fg-state[data-pos="on"], .fg-ticks li { transition: none; }
+}
+
+/* A sheet on its own (Storybook): one viewport, no board. */
+.fg-solo { position: relative; width: 100%; height: 100vh; height: 100svh; overflow: hidden; }
+.fg-solo > .fg-chapter { position: absolute; inset: 0; }
