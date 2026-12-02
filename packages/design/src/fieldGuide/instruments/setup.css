@@ -9,11 +9,14 @@
 .st-copy { flex: none; padding-inline: var(--space-md); }
 .fg .st-need { list-style: disc; padding-inline-start: var(--space-md); font-size: var(--type-small-size); line-height: var(--type-small-height); color: var(--scene-muted); }
 .st-need li + li { margin-top: var(--space-xs); }
-.ct-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
-.ct-fields label { display: grid; gap: var(--space-sm); }
-.ct-fields select { width: 100%; }
+/* Fit check: a label column and a row of keys per question, so both rows
+   start on one line and the answer reads straight down from them. */
+.ct-pick { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; column-gap: var(--space-lg); row-gap: var(--space-ms); }
+.ct-pick .ct-tabs { flex-wrap: wrap; }
+.ct-pick .fg-key { padding-inline: var(--space-ms); }
 .ct-stub { display: grid; gap: var(--space-xs); border-top: var(--component-line) solid var(--scene-line); padding-top: var(--space-md); }
 .ct-route { font: var(--type-subhead-weight) var(--type-subhead-size) / var(--type-subhead-height) var(--type-subhead-family); }
+.ct-ticket[data-verdict="no"] .ct-route { color: var(--scene-muted); text-decoration: line-through; text-decoration-color: var(--scene-warn); }
 
 /* Keep the longest script command readable on short phones. Aligning the
    legend with the keys frees a full line without shrinking their targets. */

@@ -73,13 +73,19 @@
 .fg-opening a:focus-visible { outline: var(--component-focus-width) solid currentColor; outline-offset: var(--component-focus-offset); }
 
 /* Phones: the whole picture at its own proportion, never cropped. The
-   portrait starts as a full-width plate between the verbs and the wordmark;
-   the lane's world sits under the bar with the lane copy below it. */
+   portrait starts as a full-width plate midway between the verbs and the
+   wordmark; the lane's world sits under the bar with the lane copy below it.
+   As the goal comes in, the verbs and wordmark fade where they stand instead
+   of sliding up: across a phone's full width they would run through the
+   picture and the bar. */
 @media (max-width: 700px) {
   .fg-opening .screen {
     --start-height: calc(100vw * 2 / 3); --start-zoom: 1; --start-edge: 12%; --plate-top: 20svh;
-    --start-top: max(calc(var(--component-bar) + var(--space-xl)), calc(42svh - 100vw / 3));
+    --verbs-end: calc(var(--component-bar) + var(--space-xl) + 3 * var(--type-title-size) * var(--type-display-height));
+    --word-top: calc(91svh - var(--hidden) - 31vw);
+    --start-top: max(calc(var(--verbs-end) + var(--space-md)), calc((var(--verbs-end) + var(--word-top)) / 2 - 100vw / 3));
   }
+  .fg-opening .intro { transform: translateY(calc(-8svh * var(--phase))); opacity: clamp(0, 1 - var(--phase) * 3, 1); }
   .fg-opening .world img {
     width: 100%; height: auto; aspect-ratio: 3 / 2; margin-top: calc(var(--component-bar) + var(--space-lg));
     mask-image: linear-gradient(transparent, var(--color-shade) 12%, var(--color-shade) 78%, transparent);

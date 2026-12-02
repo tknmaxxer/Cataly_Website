@@ -61,13 +61,17 @@
 }
 
 .fg-states { display: grid; min-height: 0; }
+/* Beats share one place, so they hand over in turn, never as two layers of
+   words: the leaving beat clears in `short`, then the next one comes in. */
 .fg-state {
   grid-area: 1 / 1; display: grid; align-content: start; row-gap: var(--space-xl); min-height: 0;
-  transition: opacity var(--motion-duration-long) var(--motion-easing-expressive-entrance), translate var(--motion-duration-long) var(--motion-easing-expressive-entrance), visibility 0s linear var(--motion-duration-long);
+  transition: opacity var(--motion-duration-short) var(--motion-easing-productive-exit), translate var(--motion-duration-short) var(--motion-easing-productive-exit), visibility 0s linear var(--motion-duration-short);
 }
 .fg-state:not([data-pos="on"]) { opacity: 0; visibility: hidden; translate: 0 var(--space-lg); }
 .fg-state[data-pos="after"] { translate: 0 calc(-1 * var(--space-lg)); }
-.fg-state[data-pos="on"] { transition-delay: 0s; }
+.fg-state[data-pos="on"] {
+  transition: opacity var(--motion-duration-long) var(--motion-easing-expressive-entrance) var(--motion-duration-short), translate var(--motion-duration-long) var(--motion-easing-expressive-entrance) var(--motion-duration-short), visibility 0s;
+}
 .fg-art { position: relative; display: grid; min-width: 0; container-type: inline-size; }
 .fg-cap { max-width: var(--component-measure); }
 .fg-cap h3 {
@@ -101,29 +105,34 @@
 .fg-links a:hover { text-decoration-color: currentColor; }
 
 /* ------------------------------------------------------------ phones */
-/* The art is a band across the top; the title sits on its faded lower edge
-   and everything you read or press below it is on the scene's own ground.
-   The band shows the whole picture at its own proportion: full width when
-   the screen has the height for it, otherwise smaller and centred, its sides
-   fading into the ground. It is never cropped. */
+/* The art is a band across the top, just under the bar, so the bar never
+   sits on the picture; the title sits on the band's faded lower edge and
+   everything you read or press below it is on the scene's own ground. The
+   band shows the whole picture at its own proportion: full width when the
+   screen has the height for it, otherwise smaller and centred, its sides
+   fading into the ground. It is never cropped. The beat marks follow the
+   tallest beat instead of waiting at the foot of the screen. */
 @media (max-width: 900px) {
-  .fg-chapter { --art-band: min(100vw * 2 / 3, 42svh); }
-  .fg-screen { grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--art-band) - var(--space-huge)); }
+  .fg-chapter { --art-band: min(100vw * 2 / 3, 42svh); --art-top: var(--component-bar); --art-rise: 12%; }
+  .fg-screen { grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--art-top) + var(--art-band) - var(--space-huge)); }
   [data-col="right"] .fg-screen { grid-template-columns: minmax(0, 1fr); }
   .fg-column, [data-col="right"] .fg-column { grid-column: 1; row-gap: var(--space-lg); }
+  .fg-chapter:not([data-whole]) .fg-column { grid-template-rows: auto auto auto; align-content: start; }
   .fg-portrait, [data-col="right"] .fg-portrait {
-    left: 50%; right: auto; translate: -50% 0; width: auto; max-width: 100%; height: var(--art-band); aspect-ratio: 3 / 2;
+    top: var(--art-top); left: 50%; right: auto; translate: -50% 0; width: auto; max-width: 100%; height: var(--art-band); aspect-ratio: 3 / 2;
     --side: clamp(0%, (100vw - var(--art-band) * 3 / 2) * 100, 12%);
     mask-image: linear-gradient(to right, transparent, var(--color-shade) var(--side), var(--color-shade) calc(100% - var(--side)), transparent),
-      linear-gradient(to bottom, var(--color-shade) 52%, transparent);
+      linear-gradient(to bottom, transparent, var(--color-shade) var(--art-rise), var(--color-shade) 52%, transparent);
     mask-composite: intersect;
   }
-  .fg-bg::after { content: ""; position: absolute; inset: 0 0 auto; height: var(--art-band); background: var(--component-scrim-narrow); }
+  .fg-bg::after { content: ""; position: absolute; inset: var(--art-top) 0 auto; height: var(--art-band); background: var(--component-scrim-narrow); }
   .fg-cap h3 { font-size: var(--type-body-size); font-weight: var(--type-small-weight); margin-bottom: var(--space-xs); }
   .fg-cap p { font-size: var(--type-small-size); line-height: var(--type-small-height); }
 }
+/* Short phones need the bar's height for the beat: the band starts at the
+   top again, under the bar's own dark ground (board.css). */
 @media (max-width: 900px) and (max-height: 760px) {
-  .fg-chapter { --art-band: min(100vw * 2 / 3, 30svh); }
+  .fg-chapter { --art-band: min(100vw * 2 / 3, 30svh); --art-top: 0px; --art-rise: 0%; }
   .fg-head h2 { font-size: var(--type-lead-size); line-height: var(--type-lead-height); }
 }
 /* The shortest phones (toolbars shown): a smaller whole picture and one step
@@ -134,7 +143,7 @@
   .fg-state { row-gap: var(--space-md); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fg-state, .fg-ticks li { transition: none; }
+  .fg-state, .fg-state[data-pos="on"], .fg-ticks li { transition: none; }
 }
 
 /* A sheet on its own (Storybook): one viewport, no board. */

@@ -34,7 +34,7 @@
 /* The evidence reticle follows the stone at (510, 513) in the source image.
    object-fit: cover chooses the larger source-to-frame scale. */
 #proof { --cy-image-width: calc(100vw - var(--space-edge) - var(--component-column) + var(--space-xxl)); --cy-image-height: 100svh; --cy-anchor-x: .5; --cy-anchor-y: .26; --cy-fit: max(var(--cy-image-width) / 1536, var(--cy-image-height) / 1024); }
-.cy-file { --cy-stone-x: calc(var(--cy-offset-x, 0px) + (var(--cy-image-width) - 1536 * var(--cy-fit)) * var(--cy-anchor-x) + 510 * var(--cy-fit)); --cy-stone-y: calc((var(--cy-image-height) - 1024 * var(--cy-fit)) * var(--cy-anchor-y) + 513 * var(--cy-fit)); }
+.cy-file { --cy-stone-x: calc(var(--cy-offset-x, 0px) + (var(--cy-image-width) - 1536 * var(--cy-fit)) * var(--cy-anchor-x) + 510 * var(--cy-fit)); --cy-stone-y: calc(var(--cy-offset-y, 0px) + (var(--cy-image-height) - 1024 * var(--cy-fit)) * var(--cy-anchor-y) + 513 * var(--cy-fit)); }
 .cy-lens { left: var(--cy-stone-x); top: var(--cy-stone-y); }
 @media (min-width: 901px) {
   :is(#control, #ops, #workers, #proof) .fg-portrait { width: calc(100% - var(--space-edge) - var(--component-column) + var(--space-xxl)); }
@@ -42,32 +42,43 @@
      the annotation. Only their density falls off under the text. */
   #lanes .negative .fg-portrait { width: 100%; mask-image: linear-gradient(to right, color-mix(in srgb, var(--color-shade) 14%, transparent), color-mix(in srgb, var(--color-shade) 22%, transparent) 40%, var(--color-shade) 65%); }
 }
-#lanes { --cy-plate-step: var(--space-lg); }
+#lanes { --cy-plate-step: var(--space-lg); --cy-plate-rise: var(--space-sm); }
 #lanes .fg-bg > .fg-portrait { opacity: 0; }
 .exposure, .negative { position: absolute; inset: 0; }
 .exposure { perspective: var(--component-board-perspective); }
-.negative { clip-path: inset(0 calc(75% - var(--n) * 25%) 0 calc(var(--n) * 25%)); transform-origin: calc(var(--n) * 25% + 12.5%) center; transform: translateX(calc((var(--n) - 1.5) * var(--depth) * var(--cy-plate-step))) translateY(calc((1.5 - var(--n)) * var(--depth) * var(--space-sm))); }
-#proof .fg-bg > .fg-portrait { clip-path: inset(0); }
-#proof:has([data-inspecting=true]) .fg-bg > .fg-portrait { clip-path: inset(0 8% 0 0); }
+.negative { clip-path: inset(0 calc(75% - var(--n) * 25%) 0 calc(var(--n) * 25%)); transform-origin: calc(var(--n) * 25% + 12.5%) center; transform: translateX(calc((var(--n) - 1.5) * var(--depth) * var(--cy-plate-step))) translateY(calc((1.5 - var(--n)) * var(--depth) * var(--cy-plate-rise))); }
+/* A choice in an instrument pushes the camera in a little on its scene. The
+   picture keeps its edges: hard cuts across it read as a broken image. */
 @media (prefers-reduced-motion: no-preference) {
-  #example .fg-bg > .fg-portrait { clip-path: polygon(0 0,100% 0,calc(100% - var(--shot)*34%) 100%,0 100%); }
-  #channels .fg-bg > .fg-portrait { clip-path: inset(0 calc((1 - var(--shot))*14%) 0 calc(var(--shot)*16%)); }
-  #get-started .fg-bg > .fg-portrait { clip-path: polygon(0 calc(var(--shot)*18%),100% 0,100% 100%,0 calc(100% - var(--shot)*15%)); }
-  .fg-bg > .fg-portrait { scale: calc(1 + var(--shot) * .08); transform-origin: center top; transition: scale var(--motion-duration-long) var(--motion-easing-expressive-entrance), clip-path var(--motion-duration-medium) var(--motion-easing-productive-standard); }
+  .fg-bg > .fg-portrait { scale: calc(1 + var(--shot) * .08); transform-origin: center top; transition: scale var(--motion-duration-long) var(--motion-easing-expressive-entrance); }
 }
+/* Phones: the scene is only the band, so a whole-scene instrument's controls
+   follow the title in the column like every other sheet's, its caption right
+   after them, and the report opens into the room left below. The drag
+   surface and the glass still cover the whole sheet (their containing block
+   is the sheet face once the boxes between are static). */
 @media (max-width: 900px) {
-  .cy-readout, .cy-report, .cy-binding { width: min(var(--component-measure), calc(100% - 2 * var(--space-edge))); left: var(--space-edge); right: auto; }
+  [data-whole] .fg-state { align-content: start; }
+  [data-whole] .fg-state > .fg-art { position: static; }
+  [data-whole] .fg-state > .fg-cap { grid-row: auto; align-self: start; }
+  .cy-section, .cy-file { position: static; height: auto; }
+  .cy-readout, .cy-binding { position: relative; left: auto; right: auto; bottom: auto; width: auto; }
   .cy-readout { gap: var(--space-ms); }
-  [data-whole] { --cy-gap: var(--space-lg); }
-  .cy-report { padding: var(--space-md); }
-  #lanes { --cy-plate-step: var(--space-sm); }
-  /* Phones never crop the band picture: no push-in, no cut while a beat plays. */
+  .cy-report { left: var(--space-edge); right: auto; bottom: calc(var(--space-foot) + var(--sheet-hidden, 0px)); width: min(var(--component-measure), calc(100% - 2 * var(--space-edge))); padding: var(--space-md); }
+  /* Strips rise less, so the highest never reaches the bar's links. */
+  #lanes { --cy-plate-step: var(--space-sm); --cy-plate-rise: var(--space-xs); }
+  /* Phones never crop the band picture: no push-in while a beat plays. */
   .fg-bg > .fg-portrait { scale: none; }
-  :is(#example, #channels, #get-started) .fg-bg > .fg-portrait { clip-path: none; }
   /* The band shows the whole picture, centred: the stone sits at its own
      place in that box, shifted by the margin beside it. */
-  #proof { --cy-image-width: min(100vw, var(--art-band) * 3 / 2); --cy-image-height: calc(var(--cy-image-width) * 2 / 3); --cy-offset-x: calc((100vw - var(--cy-image-width)) / 2); }
-  .cy-lens { left: clamp(calc(var(--component-target) + var(--space-sm)), var(--cy-stone-x), calc(100% - var(--component-target))); top: min(var(--cy-stone-y), calc(var(--art-band) - var(--space-huge) - var(--component-target) - var(--space-sm))); width: calc(var(--component-target) * 2); }
+  #proof { --cy-image-width: min(100vw, var(--art-band) * 3 / 2); --cy-image-height: calc(var(--cy-image-width) * 2 / 3); --cy-offset-x: calc((100vw - var(--cy-image-width)) / 2); --cy-offset-y: var(--art-top); }
+  .cy-lens { left: clamp(calc(var(--component-target) + var(--space-sm)), var(--cy-stone-x), calc(100% - var(--component-target))); top: min(var(--cy-stone-y), calc(var(--art-top) + var(--art-band) - var(--space-huge) - var(--component-target) - var(--space-sm))); width: calc(var(--component-target) * 2); }
   .cy-file[data-inspecting=true] .cy-lens { visibility: hidden; }
   .cy-file[data-inspecting=true] .cy-glass:focus-visible .cy-lens { visibility: visible; }
+}
+/* Short phones run other bands under the bar (sheet.css). The stone sits
+   mid-picture, so the evidence band stays below the bar: the lens then fits
+   between the bar and the title instead of covering both. */
+@media (max-width: 900px) and (max-height: 760px) {
+  #proof { --art-top: var(--component-bar); --art-rise: 12%; }
 }

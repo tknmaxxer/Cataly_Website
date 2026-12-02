@@ -624,8 +624,8 @@
     },
     {
       "path": "components.boardGap",
-      "value": ".18",
-      "resolved": ".18",
+      "value": ".05",
+      "resolved": ".05",
       "css": "--component-board-gap"
     },
     {
