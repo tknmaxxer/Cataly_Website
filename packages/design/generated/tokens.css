@@ -29,7 +29,7 @@
   --color-text: var(--color-light);
   --color-wine: #2b1226;
   --component-bar: 4.5rem;
-  --component-board-gap: .18;
+  --component-board-gap: .05;
   --component-board-lift-art: 18;
   --component-board-lift-head: 110;
   --component-board-lift-states: 64;

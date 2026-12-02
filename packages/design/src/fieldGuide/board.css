@@ -18,13 +18,18 @@ html:has(.fg-page) body { margin: 0; }
 .cv-stage {
   position: fixed; top: 0; left: 0; right: 0; height: 100lvh; overflow: hidden; overflow: clip;
   perspective: var(--component-board-perspective); perspective-origin: 50% 50%;
-  background: var(--color-paper);
+  /* --board-night (board.js): 1 between chapters, falling to 0 on the way
+     out to the closing overview. Night until the board mounts, like the
+     sheets it shows between. */
+  background: color-mix(in srgb, var(--color-shade) calc(var(--board-night, 1) * 100%), var(--color-paper));
 }
-/* The paper's marks are the loader's crescent and jewel, tinted by token. */
+/* The paper's marks are the loader's crescent and jewel, tinted by token;
+   at night they stay as a faint grain that shows the board moving. */
 .cv-paper {
   position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; pointer-events: none;
   /* board.js paints the marks in --color-paper-mark (one raster, no mask). */
   background: 0 0 / var(--component-board-tile) repeat;
+  opacity: calc(1 - var(--board-night, 1) * .86);
 }
 .cv-world {
   position: absolute; left: 0; top: 0; width: 100%; height: 100%;
@@ -42,9 +47,12 @@ html[data-intro="skip"] [data-cataly-intro] { display: none; }
    camera is there, never the opening first. */
 html[data-landing="deep"] .cv-stage:not([data-board]) .cv-world { visibility: hidden; }
 
-/* A sheet lying on the board. Its corners are always rounded, so starting a
-   move never repaints it; at rest the corners read as the paper's edge. */
-.cv-spread { position: absolute; display: block; transform-style: preserve-3d; border-radius: var(--radius-sheet); }
+/* A sheet lying on the board. At rest it is the screen itself, edge to edge
+   with square corners (rounded ones would show the paper in every corner of
+   the viewport); it reads as a sheet with rounded corners once the board
+   shows, while travelling and at the closing overview. */
+.cv-spread { position: absolute; display: block; transform-style: preserve-3d; border-radius: 0; }
+.cv-stage:is([data-travelling], [data-at="start"]) .cv-spread { border-radius: var(--radius-sheet); }
 .cv-spread > :is(.fg-screen, .screen) { border-radius: inherit; }
 .cv-spread .fg-bg { border-radius: inherit; }
 .cv-spread[data-far] { visibility: hidden; }
@@ -57,7 +65,8 @@ html[data-landing="deep"] .cv-stage:not([data-board]) .cv-world { visibility: hi
 /* The shadow only shows while the board does; it fades by opacity alone. */
 .cv-spread::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  box-shadow: var(--component-sheet-shadow); opacity: 0;
+  /* The hairline keeps a dark sheet's edge on the night board. */
+  box-shadow: var(--component-sheet-shadow), 0 0 0 var(--component-line) color-mix(in srgb, var(--color-light) 10%, transparent); opacity: 0;
   transition: opacity var(--motion-duration-medium) var(--motion-easing-productive-standard);
 }
 .cv-stage[data-travelling] .cv-spread::before { opacity: 1; }
@@ -78,6 +87,17 @@ html[data-landing="deep"] .cv-stage:not([data-board]) .cv-world { visibility: hi
   transition: opacity var(--motion-duration-medium) var(--motion-easing-productive-standard);
 }
 .fg-page:is([data-ground="paper"], [data-ground="rose"]) .cv-bar::before { opacity: 0; }
+/* The rose sheet has its art on the brand's side: the brand reads in light
+   on the picture, the links in ink on the rose ground. */
+@media (min-width: 901px) {
+  .fg-page[data-ground="rose"] .cv-brand { color: var(--color-light); }
+}
+/* Taller phones keep every chapter's art below the bar (sheet.css): the bar
+   sits on the sheet's own ground and needs no ground of its own. The
+   opening keeps it (its portrait runs under the bar on tablets). */
+@media (max-width: 900px) and (min-height: 761px) {
+  .fg-page[data-at]:not([data-at="opening"]) .cv-bar::before { opacity: 0; }
+}
 .cv-bar a { pointer-events: auto; color: inherit; text-decoration: none; }
 /* On the opening the wordmark itself is the brand; the bar's would collide with
    it. A server-rendered first frame (no data-at yet) rests on the opening too. */
