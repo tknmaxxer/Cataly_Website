@@ -2,6 +2,7 @@
 import { getImage } from "astro:assets";
 import { introGate, pageHtml } from "cataly-website-design/field-guide";
 import "cataly-website-design/styles.css";
+import { tokens } from "cataly-website-design/tokens";
 import openingArt from "cataly-website-design/assets/cataly-opening.webp";
 import wordmarkFont from "cataly-website-design/assets/bodoni-moda-latin-700.woff2?url";
 
@@ -13,6 +14,36 @@ const socialImageHeight = 630;
 const socialImage = await getImage({ src: openingArt, width: socialImageWidth, height: socialImageHeight, fit: "cover", position: "attention", format: "jpeg", quality: 85 });
 const socialImageUrl = new URL(socialImage.src, canonical).href;
 const socialImageAlt = "Cataly with crimson eyes, overlooking a city at dusk";
+const repository = "https://github.com/vntrevx/Cataly";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": new URL("#website", canonical).href,
+      url: canonical.href,
+      name: "Cataly",
+      description,
+      inLanguage: "en",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": new URL("#software", canonical).href,
+      name: "Cataly",
+      description,
+      url: canonical.href,
+      image: socialImageUrl,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Linux, macOS",
+      license: "https://www.gnu.org/licenses/agpl-3.0.html",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      downloadUrl: `${repository}/releases/latest`,
+      installUrl: `${repository}#get-started`,
+      sameAs: [repository],
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -22,6 +53,8 @@ const socialImageAlt = "Cataly with crimson eyes, overlooking a city at dusk";
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content={tokens.colors.canvas} />
     <link rel="canonical" href={canonical.href} />
     <link rel="icon" type="image/svg+xml" href="/cataly.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -44,6 +77,7 @@ const socialImageAlt = "Cataly with crimson eyes, overlooking a city at dusk";
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />
     <meta name="twitter:image:alt" content={socialImageAlt} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
     <!-- Decides before the first paint whether the first-visit loader plays. -->
     <script is:inline set:html={introGate}></script>
   </head>
