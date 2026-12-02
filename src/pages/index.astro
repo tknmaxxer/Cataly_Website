@@ -15,6 +15,10 @@ const socialImage = await getImage({ src: openingArt, width: socialImageWidth, h
 const socialImageUrl = new URL(socialImage.src, canonical).href;
 const socialImageAlt = "Cataly with crimson eyes, overlooking a city at dusk";
 const repository = "https://github.com/vntrevx/Cataly";
+// Google reads the site name, and the names people search for, from WebSite on the homepage.
+const name = "Cataly";
+const alternateName = ["카탈리"];
+const organizationId = new URL("#organization", canonical).href;
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -22,14 +26,26 @@ const structuredData = {
       "@type": "WebSite",
       "@id": new URL("#website", canonical).href,
       url: canonical.href,
-      name: "Cataly",
+      name,
+      alternateName,
       description,
       inLanguage: "en",
+      publisher: { "@id": organizationId },
+    },
+    {
+      "@type": "Organization",
+      "@id": organizationId,
+      name,
+      alternateName,
+      url: canonical.href,
+      logo: new URL("/apple-touch-icon.png", canonical).href,
+      sameAs: [repository],
     },
     {
       "@type": "SoftwareApplication",
       "@id": new URL("#software", canonical).href,
-      name: "Cataly",
+      name,
+      alternateName,
       description,
       url: canonical.href,
       image: socialImageUrl,
@@ -41,6 +57,7 @@ const structuredData = {
       downloadUrl: `${repository}/releases/latest`,
       installUrl: `${repository}#get-started`,
       sameAs: [repository],
+      publisher: { "@id": organizationId },
     },
   ],
 };
